@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T00:00:00Z",
+  "title": "Design System: Rhytm",
+  "extensions": {
+    "colorMeta": {
+      "cobalt": { "role": "primary", "displayName": "Playhead Cobalt", "canonical": "#1e3cff", "tonalRamp": ["#050f5c", "#0a1c8f", "#1029c2", "#1e3cff", "#4a62ff", "#7a8cff", "#adb8ff", "#dde1ff"] },
+      "ground": { "role": "neutral", "displayName": "Cool Paper", "canonical": "#f2f3f1", "tonalRamp": ["#3a3b3a", "#5d5e5d", "#818281", "#a5a6a5", "#c4c5c3", "#dcddda", "#eaebe9", "#f2f3f1"] },
+      "ink": { "role": "neutral", "displayName": "Score Ink", "canonical": "#0c0d0e", "tonalRamp": ["#0c0d0e", "#1c1e20", "#2e3133", "#43474a", "#5b5f62", "#7d8184", "#a0a3a6", "#c8cacc"] },
+      "mute": { "role": "neutral", "displayName": "Pencil Grey", "canonical": "#5b5f62", "tonalRamp": ["#1c1e1f", "#2d3032", "#3f4244", "#5b5f62", "#74787b", "#8f9396", "#b0b3b5", "#d3d5d6"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Staff Title", "purpose": "Page and hero titles resting on the middle staff line; Archivo 118% width, 600, uppercase." },
+      "headline": { "displayName": "Headline", "purpose": "Feature titles, CTA heading, footer wordmark." },
+      "title": { "displayName": "Title", "purpose": "Index rows, caption titles, header wordmark." },
+      "body": { "displayName": "Body", "purpose": "Running text in Schibsted Grotesk." },
+      "label": { "displayName": "Label", "purpose": "Nav, field labels, filter tabs, metadata keys, counters." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Staff draw, title rise, photo settle and hover scale." },
+      { "name": "staff-draw", "value": "1.2s, 70ms stagger per line, 200ms delay", "purpose": "Five staff lines scale in from the left." },
+      { "name": "playhead-sweep", "value": "1500ms cubic ease-out, then lerp 0.16", "purpose": "Cobalt playhead sweeps once, then follows pointer or scroll." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Cobalt rectangle for the main action.",
+      "html": "<button class=\"ds-btn-primary\">Jelajahi Karya</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; background: #1e3cff; color: #fff; border: 0; border-radius: 0; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.025em; cursor: pointer; transition: background-color .15s, color .15s; } .ds-btn-primary:hover { background: #0c0d0e; } .ds-btn-primary:focus-visible { outline: 2px solid #1e3cff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button on Photo",
+      "kind": "button",
+      "refersTo": "button-outline-on-photo",
+      "description": "Secondary action over photography.",
+      "html": "<div style=\"background:#0c0d0e;padding:16px\"><button class=\"ds-btn-outline\">Buka proyek</button></div>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; background: transparent; color: #fff; border: 1px solid rgb(255 255 255 / .7); border-radius: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.025em; cursor: pointer; transition: background-color .15s, color .15s; } .ds-btn-outline:hover { background: #fff; color: #0c0d0e; } .ds-btn-outline:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Cobalt Band Button",
+      "kind": "button",
+      "refersTo": "button-on-cobalt",
+      "description": "White button on the closing cobalt CTA band.",
+      "html": "<div style=\"background:#1e3cff;padding:24px\"><button class=\"ds-btn-band\">Minta Penawaran</button></div>",
+      "css": ".ds-btn-band { display: inline-flex; align-items: center; min-height: 56px; padding: 0 36px; background: #fff; color: #0c0d0e; border: 0; border-radius: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.025em; cursor: pointer; transition: background-color .15s, color .15s; } .ds-btn-band:hover { background: #0c0d0e; color: #fff; } .ds-btn-band:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Underline Field",
+      "kind": "input",
+      "refersTo": "chip-choice-selected",
+      "description": "Underline-only text field with Label above.",
+      "html": "<div class=\"ds-field\"><label for=\"n\">Nama</label><input id=\"n\" /></div>",
+      "css": ".ds-field label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; } .ds-field input { display: block; width: 100%; margin-top: 4px; padding: 12px 0; border: 0; border-bottom: 1px solid #0c0d0e; border-radius: 0; background: transparent; font-size: 18px; outline: none; } .ds-field input:focus { border-bottom-color: #1e3cff; }"
+    },
+    {
+      "name": "Type Chip",
+      "kind": "chip",
+      "refersTo": "chip-choice-selected",
+      "description": "Hard-edged project-type choice; selected fills ink.",
+      "html": "<span class=\"ds-chip ds-chip-on\">Rumah</span> <span class=\"ds-chip\">Komersial</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid #0c0d0e; border-radius: 0; font-size: 14px; color: #0c0d0e; } .ds-chip-on { background: #0c0d0e; color: #fff; }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "description": "Label-style link with 2px underline for the current page.",
+      "html": "<nav class=\"ds-nav\"><a class=\"on\" href=\"#\">Karya</a><a href=\"#\">Tentang</a><a href=\"#\">Kontak</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 40px; } .ds-nav a { padding: 8px 0; border-bottom: 2px solid transparent; color: #0c0d0e; text-decoration: none; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; } .ds-nav a:hover { border-bottom-color: currentColor; } .ds-nav a.on { border-bottom-color: #1e3cff; } .ds-nav a:focus-visible { outline: 2px solid #1e3cff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Staff Title",
+      "kind": "custom",
+      "description": "Five hairline staff lines with an Archivo expanded caps title resting on the middle line.",
+      "html": "<div class=\"ds-staff\"><i style=\"top:0\"></i><i style=\"top:28px\"></i><i style=\"top:56px\"></i><i style=\"top:84px\"></i><i style=\"top:112px\"></i><h1>Rumah Senja</h1></div>",
+      "css": ".ds-staff { position: relative; height: 113px; } .ds-staff i { position: absolute; left: 0; right: 0; height: 1px; background: rgb(12 13 14 / .14); } .ds-staff h1 { position: absolute; left: 0; bottom: calc(56px - 0.15em); margin: 0; font-family: Archivo, system-ui, sans-serif; font-stretch: 118%; font-weight: 600; font-size: 80px; letter-spacing: -0.01em; line-height: 1; text-transform: uppercase; white-space: nowrap; }"
+    },
+    {
+      "name": "Project Index Row",
+      "kind": "custom",
+      "description": "Fixed-column ruled index row with takt number, title, metadata.",
+      "html": "<div class=\"ds-row\"><span class=\"n\">T.01</span><span class=\"t\">Rumah Senja</span><span>Rumah</span><span>Bandung</span><span>2024</span></div>",
+      "css": ".ds-row { display: grid; grid-template-columns: 5rem 1.6fr 1fr 1fr 5rem; align-items: baseline; gap: 16px; padding: 20px 0; border-top: 1px solid #0c0d0e; border-bottom: 1px solid rgb(12 13 14 / .15); font-variant-numeric: tabular-nums; } .ds-row .n { color: #5b5f62; } .ds-row .t { font-family: Archivo, system-ui, sans-serif; font-stretch: 118%; font-weight: 600; text-transform: uppercase; font-size: 20px; line-height: 1; transition: transform .5s cubic-bezier(.16,1,.3,1); } .ds-row:hover .n { color: #1e3cff; } .ds-row:hover .t { transform: translateX(8px); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Partitur",
+    "overview": "The site is a score. A five-line staff rules the page, projects are numbered takt (measures), and a single cobalt playhead is the only moving mark. The ground is a cool white, the ink is near-black, and cobalt appears only where something is being played or asked for. The interface is built to disappear so the photographs speak, and the staff, the takt numbers and the playhead are the whole of its ornament.\n\nDensity is low and rhythm is measured: one idea per takt, hard asymmetry (photo left then right, 4:5 paired with 16:9), and a fixed-column project index in the manner of a split-flap board. Everything is hard-cornered. Depth comes from photography, hairline rules and tonal ground, never from shadow.",
+    "keyCharacteristics": [
+      "Five hairline staff lines carry page and hero titles; the title rests on the middle line.",
+      "Titles in Archivo expanded caps; text in Schibsted Grotesk; numerals tabular.",
+      "One accent, cobalt, for the playhead, primary action, active state and hover.",
+      "Zero radius everywhere; photos only in 4:5 and 16:9.",
+      "Motion is a single grammar: staff lines draw left to right, titles rise, the playhead sweeps once and then follows pointer or scroll."
+    ],
+    "rules": [
+      { "name": "The One Playhead Rule", "body": "Cobalt marks the point of attention or the primary action; it is never a decorative wash on text blocks. The one deliberate exception is the closing CTA band, which is a full cobalt field with a white button.", "section": "colors" },
+      { "name": "The White-On-Image Rule", "body": "On photos and on cobalt, text, staff lines and focus rings turn white; the cobalt focus ring is used on paper only.", "section": "colors" },
+      { "name": "The Tabular Takt Rule", "body": "Any number that belongs to the score (takt number \"T.01\", year, area, counters) is set with tabular figures (tnum).", "section": "typography" },
+      { "name": "The Expanded Caps Rule", "body": "Only Archivo expanded caps carry headings; headings never use the body face, and body never uses caps except the Label role.", "section": "typography" },
+      { "name": "The No-Shadow Rule", "body": "Surfaces are flat at rest and on hover. State is shown by color swap, underline, translation, or photo scale, not elevation.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do let Archivo expanded caps, a staff and a takt number carry hierarchy before adding any other device.",
+      "Do keep cobalt to the playhead, primary action, active state, and hover; flip to white on photo and cobalt fields.",
+      "Do set takt numbers, years, areas and counters with tabular figures.",
+      "Do keep every corner at 0 radius and every photo 16:9 or 4:5.",
+      "Do honor prefers-reduced-motion by disabling staff draw, rise, settle and the playhead.",
+      "Do keep focus visible: 2px cobalt outline with 3px offset on paper, white on photo and cobalt."
+    ],
+    "donts": [
+      "Don't use shadows, rounded corners, or card boxes.",
+      "Don't add a second accent color or a decorative cobalt wash.",
+      "Don't introduce a second moving mark; the playhead is the only one.",
+      "Don't use the white card grid with a centered logo (the thesis refuses it).",
+      "Don't set headings in the body face or letter-spaced body text in caps beyond the Label role."
+    ]
+  }
+}

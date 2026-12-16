@@ -1,0 +1,138 @@
+{
+  "repo": "Rhytm",
+  "generatedForCommit": null,
+  "files": [
+    {
+      "path": ".bikinpakeaiignore",
+      "reason": "new",
+      "language": null,
+      "size": 265
+    },
+    {
+      "path": ".claude/skills/bikinpakeai/SKILL.md",
+      "reason": "new",
+      "language": "markdown",
+      "size": 28697
+    },
+    {
+      "path": ".codex/skills/bikinpakeai/SKILL.md",
+      "reason": "new",
+      "language": "markdown",
+      "size": 28697
+    },
+    {
+      "path": ".gitignore",
+      "reason": "new",
+      "language": null,
+      "size": 53
+    },
+    {
+      "path": "AGENTS.md",
+      "reason": "new",
+      "language": "markdown",
+      "size": 28455
+    },
+    {
+      "path": "next.config.ts",
+      "reason": "new",
+      "language": "typescript",
+      "size": 184
+    },
+    {
+      "path": "package-lock.json",
+      "reason": "new",
+      "language": "json",
+      "size": 77966
+    },
+    {
+      "path": "package.json",
+      "reason": "new",
+      "language": "json",
+      "size": 535
+    },
+    {
+      "path": "postcss.config.mjs",
+      "reason": "new",
+      "language": "javascript",
+      "size": 83
+    },
+    {
+      "path": "src/app/globals.css",
+      "reason": "new",
+      "language": "css",
+      "size": 512
+    },
+    {
+      "path": "src/app/karya/page.tsx",
+      "reason": "new",
+      "language": "typescript",
+      "size": 645
+    },
+    {
+      "path": "src/app/karya/[slug]/page.tsx",
+      "reason": "new",
+      "language": "typescript",
+      "size": 2770
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "reason": "new",
+      "language": "typescript",
+      "size": 793
+    },
+    {
+      "path": "src/app/page.tsx",
+      "reason": "new",
+      "language": "typescript",
+      "size": 302
+    },
+    {
+      "path": "src/components/gallery.tsx",
+      "reason": "new",
+      "language": "typescript",
+      "size": 2484
+    },
+    {
+      "path": "src/components/hero-empty.tsx",
+      "reason": "new",
+      "language": "typescript",
+      "size": 593
+    },
+    {
+      "path": "src/components/hero.tsx",
+      "reason": "new",
+      "language": "typescript",
+      "size": 2408
+    },
+    {
+      "path": "src/components/photo-gallery.tsx",
+      "reason": "new",
+      "language": "typescript",
+      "size": 2985
+    },
+    {
+      "path": "src/components/project-card.tsx",
+      "reason": "new",
+      "language": "typescript",
+      "size": 1016
+    },
+    {
+      "path": "src/components/site-header.tsx",
+      "reason": "new",
+      "language": "typescript",
+      "size": 1030
+    },
+    {
+      "path": "src/lib/mock-data.ts",
+      "reason": "new",
+      "language": "typescript",
+      "size": 2596
+    },
+    {
+      "path": "tsconfig.json",
+      "reason": "new",
+      "language": "json",
+      "size": 703
+    }
+  ]
+}

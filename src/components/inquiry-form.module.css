@@ -1,0 +1,125 @@
+.sent {
+  border-top: 1px solid var(--color-ink);
+  padding-top: 2rem;
+}
+
+.sentTitle {
+  font-size: 1.875rem;
+}
+
+.sentBody {
+  margin-top: 1rem;
+  max-width: 28rem;
+  color: var(--color-mute);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.projectRef {
+  border-top: 1px solid var(--color-ink);
+  padding-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--color-mute);
+}
+
+.projectRefName {
+  color: var(--color-ink);
+}
+
+.honeypot {
+  display: none;
+}
+
+.field {
+  margin-top: 0.25rem;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--color-ink);
+  background-color: transparent;
+  padding: 0.75rem 0;
+  font-size: 1.125rem;
+}
+
+.field::placeholder {
+  color: rgb(91 95 98 / 0.7);
+}
+
+.field:focus {
+  border-bottom-color: var(--color-cobalt);
+  outline: none;
+}
+
+.field[aria-invalid="true"] {
+  border-bottom-color: #b3261e;
+}
+
+.error {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #b3261e;
+}
+
+.chips {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.chipLabel {
+  cursor: pointer;
+}
+
+.chipText {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border: 1px solid var(--color-ink);
+  padding-inline: 1.25rem;
+  font-size: 0.875rem;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.chipInput:checked + .chipText {
+  background-color: var(--color-ink);
+  color: #ffffff;
+}
+
+.chipInput:focus-visible + .chipText {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 2px;
+}
+
+.submitBtn {
+  display: inline-flex;
+  min-height: 3.5rem;
+  align-self: flex-start;
+  align-items: center;
+  background-color: var(--color-cobalt);
+  padding-inline: 2.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  color: #ffffff;
+  transition: background-color 0.2s ease;
+}
+
+.submitBtn:hover {
+  background-color: var(--color-ink);
+}
+
+.submitBtn:disabled {
+  opacity: 0.6;
+}
+
+@media (min-width: 768px) {
+  .sentTitle {
+    font-size: 2.25rem;
+  }
+}

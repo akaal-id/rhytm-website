@@ -1,0 +1,53 @@
+.section {
+  padding-inline: var(--gutter);
+}
+
+.light {
+  background-color: var(--color-ground);
+  color: var(--color-ink);
+  border-bottom: 1px solid rgb(12 13 14 / 0.08);
+}
+
+.dark {
+  background-color: var(--color-ink);
+  color: #ffffff;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.cobalt {
+  background-color: var(--color-cobalt);
+  color: #ffffff;
+  border-bottom: 1px solid rgb(255 255 255 / 0.15);
+}
+
+.inner {
+  margin-inline: auto;
+  max-width: 1360px;
+}
+
+.innerLight {
+  border-left: 1px solid rgb(12 13 14 / 0.08);
+  border-right: 1px solid rgb(12 13 14 / 0.08);
+  background-color: #f7f8f6;
+  box-shadow:
+    -10px 0 22px -14px rgb(12 13 14 / 0.03),
+    10px 0 22px -14px rgb(12 13 14 / 0.03);
+}
+
+.innerDark {
+  border-left: 1px solid rgb(255 255 255 / 0.1);
+  border-right: 1px solid rgb(255 255 255 / 0.1);
+  background-color: var(--color-ink);
+  box-shadow:
+    -10px 0 20px -14px rgb(0 0 0 / 0.22),
+    10px 0 20px -14px rgb(0 0 0 / 0.22);
+}
+
+.innerCobalt {
+  border-left: 1px solid rgb(255 255 255 / 0.15);
+  border-right: 1px solid rgb(255 255 255 / 0.15);
+  background-color: var(--color-cobalt);
+  box-shadow:
+    -10px 0 20px -14px rgb(6 14 78 / 0.14),
+    10px 0 20px -14px rgb(6 14 78 / 0.14);
+}

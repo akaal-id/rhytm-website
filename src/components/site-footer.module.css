@@ -1,0 +1,199 @@
+.footer {
+  background-color: var(--color-cobalt);
+  padding-inline: var(--gutter);
+  color: #ffffff;
+}
+
+.inner {
+  margin-inline: auto;
+  max-width: 1360px;
+  border-left: 1px solid rgb(255 255 255 / 0.25);
+  border-right: 1px solid rgb(255 255 255 / 0.25);
+  background-color: var(--color-cobalt);
+  box-shadow:
+    -10px 0 20px -14px rgb(6 14 78 / 0.14),
+    10px 0 20px -14px rgb(6 14 78 / 0.14);
+}
+
+.mainGrid {
+  display: grid;
+  gap: 4rem;
+  padding: 5rem 1.5rem;
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.brandName {
+  display: inline-block;
+  font-size: 2.25rem;
+  letter-spacing: -0.02em;
+}
+
+.manifesto {
+  margin-top: 1.5rem;
+  max-width: 24rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: rgb(255 255 255 / 0.8);
+  text-wrap: pretty;
+}
+
+.ctaWrap {
+  margin-top: 2.5rem;
+}
+
+.ctaLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.45);
+  padding-bottom: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #ffffff;
+  transition: border-color 0.2s ease;
+}
+
+.ctaLink:hover {
+  border-color: #ffffff;
+}
+
+.ctaArrow {
+  transition: transform 0.3s ease;
+}
+
+.ctaLink:hover .ctaArrow {
+  transform: translateX(0.25rem);
+}
+
+.menuGrid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.colHeading {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: rgb(255 255 255 / 0.6);
+  text-transform: uppercase;
+}
+
+.linkList {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  font-size: 0.875rem;
+}
+
+.textLink {
+  position: relative;
+  display: inline-block;
+  color: rgb(255 255 255 / 0.9);
+  transition: color 0.2s ease;
+}
+
+.textLink:hover {
+  color: #ffffff;
+}
+
+.textLinkLine {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -2px;
+  height: 1px;
+  transform-origin: left;
+  transform: scaleX(0);
+  background-color: #ffffff;
+  transition: transform 0.3s ease;
+}
+
+.textLink:hover .textLinkLine {
+  transform: scaleX(1);
+}
+
+.address {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  font-size: 0.875rem;
+  font-style: normal;
+}
+
+.contactValue {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.contactAddress {
+  padding-top: 0.25rem;
+  line-height: 1.625;
+  color: rgb(255 255 255 / 0.65);
+}
+
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  padding: 1.5rem;
+  font-size: 0.75rem;
+  color: rgb(255 255 255 / 0.65);
+}
+
+.colophonRight {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.topLink {
+  color: rgb(255 255 255 / 0.85);
+  transition: color 0.2s ease;
+}
+
+.topLink:hover {
+  color: #ffffff;
+}
+
+@media (min-width: 640px) {
+  .menuGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .mainGrid {
+    padding: 7rem 2.5rem;
+  }
+
+  .brandName {
+    font-size: 3rem;
+  }
+
+  .colophon {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mainGrid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3rem;
+  }
+
+  .brandCol {
+    grid-column: span 5 / span 5;
+  }
+
+  .menuGrid {
+    grid-column: span 7 / span 7;
+  }
+}

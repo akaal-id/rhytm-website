@@ -1,0 +1,141 @@
+.heroWrap {
+  padding: 4rem var(--gutter) 0;
+}
+
+.lead {
+  margin-top: 3.5rem;
+  max-width: 64rem;
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.heroImageWrap {
+  position: relative;
+  margin: 5rem var(--gutter) 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: rgb(12 13 14 / 0.1);
+}
+
+.heroImage {
+  object-fit: cover;
+}
+
+.philosophySection {
+  padding: 6rem var(--gutter);
+}
+
+.sectionHeading {
+  font-size: 1.875rem;
+}
+
+.philosophyList {
+  margin-top: 3rem;
+  border-top: 1px solid var(--color-ink);
+}
+
+.philosophyRow {
+  display: grid;
+  gap: 0.75rem;
+  border-bottom: 1px solid rgb(12 13 14 / 0.15);
+  padding-block: 2rem;
+}
+
+.philosophyIndex {
+  color: var(--color-cobalt);
+}
+
+.philosophyTitle {
+  font-size: 1.5rem;
+}
+
+.philosophyText {
+  max-width: 28rem;
+  text-wrap: pretty;
+}
+
+.teamSection {
+  padding: 0 var(--gutter) 6rem;
+}
+
+.teamList {
+  margin-top: 3rem;
+  border-top: 1px solid var(--color-ink);
+}
+
+.teamRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-bottom: 1px solid rgb(12 13 14 / 0.15);
+  padding-block: 1.25rem;
+}
+
+.teamName {
+  font-size: 1.25rem;
+}
+
+.teamRole {
+  color: var(--color-mute);
+}
+
+.teamNote {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--color-mute);
+}
+
+@media (min-width: 768px) {
+  .heroWrap {
+    padding-top: 6rem;
+  }
+
+  .lead {
+    font-size: 3rem;
+    line-height: 1.12;
+  }
+
+  .heroImageWrap {
+    aspect-ratio: 21 / 9;
+  }
+
+  .philosophySection {
+    padding-block: 8rem;
+  }
+
+  .sectionHeading {
+    font-size: 3rem;
+  }
+
+  .philosophyRow {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2.5rem;
+    padding-block: 2.5rem;
+  }
+
+  .philosophyIndex {
+    grid-column: span 1 / span 1;
+  }
+
+  .philosophyTitle {
+    grid-column: span 5 / span 5;
+    font-size: 1.875rem;
+  }
+
+  .philosophyText {
+    grid-column: 8 / span 5;
+  }
+
+  .teamSection {
+    padding-bottom: 8rem;
+  }
+
+  .teamName {
+    font-size: 1.5rem;
+  }
+}

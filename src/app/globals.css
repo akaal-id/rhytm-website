@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ground: #f2f3f1;
+  --color-ink: #0c0d0e;
+  --color-mute: #5b5f62;
+  --color-cobalt: #1e3cff;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Google Sans Flex", ui-sans-serif, system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --rule: rgb(12 13 14 / 0.08);
+  /* jarak antar garis paranada */
+  --gap: clamp(18px, 2.6vw, 34px);
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-cobalt);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 3px;
+}
+.on-photo :focus-visible,
+.on-cobalt :focus-visible {
+  outline-color: #fff;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink) transparent;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+  line-height: 1.08;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.label {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Paranada: empat garis (judul di garis ketiga, satu garis kosong di bawah), digambar dari kiri */
+.staff {
+  position: relative;
+  height: calc(var(--gap) * 3 + 1px);
+  --line: rgb(12 13 14 / 0.14);
+}
+.staff-light {
+  --line: rgb(255 255 255 / 0.5);
+}
+.staff > i {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--i) * var(--gap));
+  height: 1px;
+  background: var(--line);
+  transform-origin: left;
+  animation: draw 1.2s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i) * 70ms + 200ms);
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Judul bertumpu pada garis bawah; garis atas setinggi huruf */
+.staff-title {
+  position: absolute;
+  left: -0.05em;
+  bottom: calc(var(--gap) - 0.14em);
+  font-size: min(calc(var(--gap) * 2.75), 8.2vw);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@keyframes rise {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(0.3em);
+  }
+}
+.rise {
+  animation: rise 1s var(--ease-out-expo) 0.35s both;
+}
+@keyframes settle {
+  from {
+    transform: scale(1.05);
+  }
+}
+.settle {
+  animation: settle 2.6s var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .staff > i,
+  .rise,
+  .settle {
+    animation: none;
+  }
+}

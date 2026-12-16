@@ -1,0 +1,232 @@
+.introGrid {
+  display: grid;
+  gap: 2.5rem;
+  padding: 4rem 1.5rem;
+}
+
+.introHeading {
+  max-width: 32rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.introHeadingMuted {
+  font-weight: 400;
+  color: var(--color-mute);
+}
+
+.introBody {
+  line-height: 1.65;
+  color: var(--color-mute);
+  text-wrap: pretty;
+}
+
+.introLink {
+  margin-top: 1.5rem;
+  display: inline-block;
+  border-bottom: 1px solid rgb(12 13 14 / 0.3);
+  padding-bottom: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.introLink:hover {
+  border-color: var(--color-cobalt);
+  color: var(--color-cobalt);
+}
+
+.principlesGrid {
+  display: grid;
+  border-top: 1px solid rgb(12 13 14 / 0.08);
+}
+
+.principleCell {
+  padding: 2.5rem 1.5rem;
+}
+
+.principleCell + .principleCell {
+  border-top: 1px solid rgb(12 13 14 / 0.08);
+}
+
+.principleTitle {
+  font-size: 1.125rem;
+}
+
+.principleText {
+  margin-top: 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--color-mute);
+}
+
+.disciplinesHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2.5rem 1.5rem;
+}
+
+.disciplinesTitle {
+  font-size: 1.875rem;
+}
+
+.disciplinesLink {
+  font-size: 0.875rem;
+  color: var(--color-mute);
+  transition: color 0.2s ease;
+}
+
+.disciplinesLink:hover {
+  color: var(--color-cobalt);
+}
+
+.disciplinesGrid {
+  display: grid;
+  border-top: 1px solid rgb(12 13 14 / 0.08);
+}
+
+.disciplineCard {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  transition: background-color 0.2s ease;
+}
+
+.disciplineCard + .disciplineCard {
+  border-top: 1px solid rgb(12 13 14 / 0.08);
+}
+
+.disciplineCard:hover {
+  background-color: rgb(12 13 14 / 0.015);
+}
+
+.cardMedia {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  overflow: hidden;
+  background-color: rgb(12 13 14 / 0.1);
+}
+
+.cardMediaReveal {
+  width: 100%;
+  height: 100%;
+}
+
+.cardImage {
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out-expo);
+}
+
+.disciplineCard:hover .cardImage {
+  transform: scale(1.03);
+}
+
+.cardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 1px solid rgb(12 13 14 / 0.08);
+  padding: 1.75rem 1.5rem;
+}
+
+.cardTitleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cardTitle {
+  font-size: 1.5rem;
+  transition: color 0.2s ease;
+}
+
+.disciplineCard:hover .cardTitle {
+  color: var(--color-cobalt);
+}
+
+.cardArrow {
+  color: var(--color-mute);
+  transition:
+    transform 0.3s ease,
+    color 0.2s ease;
+}
+
+.disciplineCard:hover .cardArrow {
+  transform: translateX(0.25rem);
+  color: var(--color-cobalt);
+}
+
+.cardDesc {
+  margin-top: 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--color-mute);
+}
+
+@media (min-width: 768px) {
+  .introGrid {
+    padding: 5.5rem 2.5rem;
+  }
+
+  .introHeading {
+    font-size: 2.25rem;
+  }
+
+  .principlesGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .principleCell {
+    padding: 3.5rem 2.5rem;
+  }
+
+  .principleCell + .principleCell {
+    border-top: 0;
+    border-left: 1px solid rgb(12 13 14 / 0.08);
+  }
+
+  .disciplinesHeader {
+    padding: 3.25rem 2.5rem;
+  }
+
+  .disciplinesTitle {
+    font-size: 2.25rem;
+  }
+
+  .disciplinesGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .disciplineCard + .disciplineCard {
+    border-top: 0;
+    border-left: 1px solid rgb(12 13 14 / 0.08);
+  }
+
+  .cardBody {
+    padding: 2.25rem 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .introGrid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+    gap: 4rem;
+  }
+
+  .introHeadingCol {
+    grid-column: span 7 / span 7;
+  }
+
+  .introBodyCol {
+    grid-column: span 5 / span 5;
+  }
+}

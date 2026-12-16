@@ -1,0 +1,161 @@
+.headerWrap {
+  padding: 3rem var(--gutter) 0;
+}
+
+.backLink {
+  display: inline-block;
+  padding-block: 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.backLink:hover {
+  color: var(--color-cobalt);
+}
+
+.titleWrap {
+  margin-top: 2.5rem;
+}
+
+.coverMedia {
+  position: relative;
+  margin: 2.5rem var(--gutter) 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: rgb(12 13 14 / 0.1);
+}
+
+.coverImage {
+  object-fit: cover;
+}
+
+.storySection {
+  padding: 4rem var(--gutter);
+}
+
+.factsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  border-top: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+  padding-block: 1.5rem;
+}
+
+.factLabel {
+  color: var(--color-mute);
+}
+
+.factValue {
+  margin-top: 0.25rem;
+  font-size: 1.125rem;
+}
+
+.storyGrid {
+  margin-top: 4rem;
+  display: grid;
+  gap: 3rem;
+}
+
+.storyColTitle {
+  font-size: 1.25rem;
+}
+
+.storyColBody {
+  margin-top: 1rem;
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+.gallerySection {
+  padding: 0 var(--gutter) 6rem;
+}
+
+.pager {
+  display: grid;
+  border-top: 1px solid var(--color-ink);
+}
+
+.pagerLink {
+  padding: 2.5rem var(--gutter);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.pagerLink:hover {
+  background-color: var(--color-ink);
+  color: #ffffff;
+}
+
+.pagerPrev {
+  border-bottom: 1px solid var(--color-ink);
+}
+
+.pagerDir {
+  color: var(--color-mute);
+}
+
+.pagerLink:hover .pagerDir {
+  color: rgb(255 255 255 / 0.7);
+}
+
+.pagerTitle {
+  margin-top: 0.5rem;
+  display: block;
+  font-size: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .headerWrap {
+    padding-top: 4rem;
+  }
+
+  .storySection {
+    padding-block: 6rem;
+  }
+
+  .factsGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .storyGrid {
+    margin-top: 6rem;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+
+  .storyCol0 {
+    grid-column: span 5 / span 5;
+  }
+
+  .storyCol1 {
+    grid-column: span 4 / span 4;
+    margin-top: 4rem;
+  }
+
+  .storyCol2 {
+    grid-column: span 3 / span 3;
+    margin-top: 8rem;
+  }
+
+  .gallerySection {
+    padding-bottom: 8rem;
+  }
+
+  .pager {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pagerPrev {
+    border-bottom: 0;
+  }
+
+  .pagerNext {
+    border-left: 1px solid var(--color-ink);
+    text-align: right;
+  }
+
+  .pagerTitle {
+    font-size: 1.875rem;
+  }
+}

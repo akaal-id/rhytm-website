@@ -1,0 +1,339 @@
+.header {
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.heading {
+  margin-inline: auto;
+  max-width: 42rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.headingMain {
+  color: #ffffff;
+}
+
+.headingMuted {
+  font-weight: 400;
+  color: rgb(255 255 255 / 0.45);
+}
+
+.grid {
+  display: grid;
+}
+
+.leftCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.illustrationWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.pavilion {
+  height: 260px;
+  width: 100%;
+}
+
+.ctaWrap {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem 1.5rem;
+}
+
+.ctaHeading {
+  font-size: 1.25rem;
+}
+
+.ctaBody {
+  margin-top: 0.75rem;
+  max-width: 28rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: rgb(255 255 255 / 0.65);
+}
+
+.formWrap {
+  margin-top: 2rem;
+}
+
+.sentBox {
+  border: 1px solid rgb(255 255 255 / 0.2);
+  background-color: rgb(255 255 255 / 0.04);
+  padding: 1rem 1.25rem;
+}
+
+.sentTitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.sentReset {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: rgb(255 255 255 / 0.6);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sentReset:hover {
+  color: #ffffff;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.emailInput {
+  min-height: 3rem;
+  flex: 1;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  background-color: transparent;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+  color: #ffffff;
+}
+
+.emailInput::placeholder {
+  color: rgb(255 255 255 / 0.4);
+}
+
+.emailInput:focus {
+  border-color: #ffffff;
+  outline: none;
+}
+
+.submitBtn {
+  display: inline-flex;
+  min-height: 3rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid #ffffff;
+  background-color: #ffffff;
+  padding-inline: 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.submitBtn:hover {
+  border-color: var(--color-cobalt);
+  background-color: var(--color-cobalt);
+  color: #ffffff;
+}
+
+.faqCol {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.faqItem {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+}
+
+.faqItem + .faqItem {
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.faqItem:hover {
+  background-color: rgb(255 255 255 / 0.02);
+}
+
+.faqItemOpen,
+.faqItemOpen:hover {
+  background-color: rgb(255 255 255 / 0.03);
+}
+
+.activeBar {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 1px;
+  background-color: var(--color-cobalt);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.activeBarVisible {
+  opacity: 1;
+}
+
+.faqBtn {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  text-align: left;
+}
+
+.faqQuestionWrap {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+}
+
+.faqNum {
+  width: 1.5rem;
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.4);
+  transition: color 0.3s ease;
+}
+
+.faqBtn:hover .faqNum {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.faqNumOpen {
+  color: var(--color-cobalt);
+}
+
+.faqQuestion {
+  font-size: 1.125rem;
+  color: rgb(255 255 255 / 0.8);
+  transition: color 0.3s ease;
+}
+
+.faqBtn:hover .faqQuestion,
+.faqQuestionOpen {
+  color: #ffffff;
+}
+
+.faqPlus {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+  align-self: center;
+  color: rgb(255 255 255 / 0.45);
+  transition:
+    transform 0.3s ease-out,
+    color 0.3s ease;
+}
+
+.faqBtn:hover .faqPlus {
+  color: #ffffff;
+}
+
+.faqPlusOpen {
+  transform: rotate(45deg);
+  color: var(--color-cobalt);
+}
+
+.faqAnswerGrid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.3s ease-out,
+    opacity 0.3s ease-out;
+}
+
+.faqAnswerGridOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faqAnswerOverflow {
+  overflow: hidden;
+}
+
+.faqAnswerInner {
+  display: flex;
+  gap: 1.25rem;
+  padding: 0 1.5rem 1.75rem;
+}
+
+.faqSpacer {
+  width: 1.5rem;
+  flex-shrink: 0;
+}
+
+.faqAnswer {
+  max-width: 36rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: rgb(255 255 255 / 0.65);
+}
+
+@media (min-width: 640px) {
+  .form {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .emailInput {
+    border-right: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .header {
+    padding: 4rem 2.5rem;
+  }
+
+  .heading {
+    font-size: 2.25rem;
+  }
+
+  .pavilion {
+    height: 310px;
+  }
+
+  .ctaWrap {
+    padding: 3rem 2.5rem;
+  }
+
+  .ctaHeading {
+    font-size: 1.5rem;
+  }
+
+  .faqBtn {
+    padding: 1.75rem 2.5rem;
+  }
+
+  .faqQuestion {
+    font-size: 1.25rem;
+  }
+
+  .faqAnswerInner {
+    padding: 0 2.5rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .faqCol {
+    border-top: 0;
+    border-left: 1px solid rgb(255 255 255 / 0.1);
+  }
+}

@@ -1,0 +1,19 @@
+.pageContainer {
+  padding: 4rem var(--gutter) 5rem;
+}
+
+.intro {
+  margin-top: 2.5rem;
+  max-width: 36rem;
+  color: var(--color-mute);
+}
+
+.galleryWrap {
+  margin-top: 3rem;
+}
+
+@media (min-width: 768px) {
+  .pageContainer {
+    padding-top: 6rem;
+  }
+}

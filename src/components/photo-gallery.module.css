@@ -1,0 +1,118 @@
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.item {
+  position: relative;
+  cursor: zoom-in;
+  overflow: hidden;
+  background-color: rgb(12 13 14 / 0.1);
+}
+
+.spanWide {
+  aspect-ratio: 16 / 9;
+}
+
+.spanPortrait {
+  aspect-ratio: 4 / 5;
+}
+
+.spanLandscape {
+  aspect-ratio: 16 / 9;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out-expo);
+}
+
+.item:hover .image {
+  transform: scale(1.02);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background-color: var(--color-ink);
+}
+
+.ctl {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  width: 3.5rem;
+  height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: background-color 0.2s ease;
+}
+
+.ctl:hover {
+  background-color: var(--color-cobalt);
+}
+
+.ctlClose {
+  top: 0;
+  right: 0;
+}
+
+.ctlPrev {
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.ctlNext {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.ctlIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  margin: 5rem 4rem;
+}
+
+.stageImg {
+  object-fit: contain;
+}
+
+.counter {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  color: rgb(255 255 255 / 0.8);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .spanWide {
+    grid-column: span 12 / span 12;
+  }
+
+  .spanPortrait {
+    grid-column: span 5 / span 5;
+  }
+
+  .spanLandscape {
+    grid-column: span 7 / span 7;
+    align-self: end;
+  }
+
+  .stage {
+    margin: 5rem 6rem;
+  }
+}
