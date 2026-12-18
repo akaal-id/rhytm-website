@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Parallax } from "@/components/parallax";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Reveal } from "@/components/reveal";
@@ -65,14 +66,16 @@ export function Gallery({ projects, categories }: Props) {
           <Reveal key={p.slug} delay={(i % 2) * 0.08} y={16}>
             <Link href={`/karya/${p.slug}`} className={styles.card}>
               <div className={styles.media}>
-                <Image
-                  src={p.coverImageUrl}
-                  alt={p.coverAlt}
-                  fill
-                  priority={i < 2}
-                  sizes="(min-width: 768px) 45vw, 100vw"
-                  className={styles.image}
-                />
+                <Parallax>
+                  <Image
+                    src={p.coverImageUrl}
+                    alt={p.coverAlt}
+                    fill
+                    priority={i < 2}
+                    sizes="(min-width: 768px) 45vw, 100vw"
+                    className={styles.image}
+                  />
+                </Parallax>
               </div>
               <div className={styles.cardMeta}>
                 <h2 className={`display ${styles.cardTitle}`}>{p.title}</h2>

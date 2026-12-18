@@ -2,10 +2,8 @@
 
 import {
   motion,
-  useMotionValue,
   useMotionValueEvent,
   useScroll,
-  useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
@@ -13,6 +11,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AboutStage, type Principle } from "@/components/about-stage";
 import { HeroSlider } from "@/components/hero-slider";
+import { CircleCursor } from "@/components/circle-cursor";
 import { Pavilion3D } from "@/components/pavilion-3d";
 import { useLenis } from "@/components/lenis-provider";
 import type { Project } from "@/lib/mock-data";
@@ -171,13 +170,18 @@ export function IntroSequence({
 
   const textY = useTransform(scrollYProgress, TEXT_OUT, ["0%", "-110%"]);
   const cueOpacity = useTransform(scrollYProgress, TEXT_OUT, [1, 0]);
+  // Once the accent fades it must stop catching clicks/"Reshape"
+  const accentHit = useTransform(cueOpacity, (v) => (v > 0.2 ? "auto" : "none"));
   const accentY = useTransform(scrollYProgress, TEXT_OUT, ["0%", "-30%"]);
+  // Hero photos drift up from the zoom-in through the About takeover
+  const heroY = useTransform(scrollYProgress, [ZOOM[0], 1], ["8%", "-8%"]);
 
   const hero = (
     <HeroSlider
       projects={projects}
       revealed={mode === "skip" || revealed}
       exiting={contentIn}
+      imageY={mode === "skip" ? undefined : heroY}
     />
   );
 
@@ -196,7 +200,7 @@ export function IntroSequence({
       style={{ "--frame-w": `${fw}px` } as React.CSSProperties}
     >
       <div className={`${styles.sticky} ${revealed ? "" : styles.noCursor}`}>
-        <ScrollCursor active={!revealed} />
+        <CircleCursor active={!revealed} labelFor={introLabel} />
         <button
           type="button"
           onClick={skip}
@@ -210,11 +214,10 @@ export function IntroSequence({
 
         <div className={styles.opening}>
           <motion.div
-            aria-hidden
-            style={{ opacity: cueOpacity, y: accentY }}
+            style={{ opacity: cueOpacity, y: accentY, pointerEvents: accentHit }}
             className={styles.accent}
           >
-            <Pavilion3D tone="brand" className={styles.pavilion} />
+            <Pavilion3D tone="brand" cursor={false} className={styles.pavilion} />
           </motion.div>
           <div className={styles.mask}>
             <motion.p style={{ y: textY }} className={`label ${styles.line}`}>
@@ -289,51 +292,18 @@ function Plate({
   );
 }
 
-/** Circle "Scroll" cursor that trails the mouse while the intro is playing. */
-function ScrollCursor({ active }: { active: boolean }) {
-  const [enabled, setEnabled] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const x = useMotionValue(-100);
-  const y = useMotionValue(-100);
-  const sx = useSpring(x, { stiffness: 380, damping: 32, mass: 0.6 });
-  const sy = useSpring(y, { stiffness: 380, damping: 32, mass: 0.6 });
-
-  useEffect(() => {
-    // Mouse/trackpad only; touch users get the scroll cue under the text.
-    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    setEnabled(true);
-    const move = (e: PointerEvent) => {
-      x.set(e.clientX);
-      y.set(e.clientY);
-      // Step aside over real controls (Skip intro) so their own cursor shows.
-      setVisible(!(e.target as Element).closest("button, a"));
-    };
-    const leave = () => setVisible(false);
-    addEventListener("pointermove", move);
-    document.documentElement.addEventListener("pointerleave", leave);
-    return () => {
-      removeEventListener("pointermove", move);
-      document.documentElement.removeEventListener("pointerleave", leave);
-    };
-  }, [x, y]);
-
-  if (!enabled) return null;
-
-  return (
-    <motion.div
-      aria-hidden
-      style={{ x: sx, y: sy }}
-      className={`${styles.cursor} ${active && visible ? styles.cursorOn : ""}`}
-    >
-      <span className={`label ${styles.cursorLabel}`}>Scroll</span>
-    </motion.div>
-  );
-}
-
 /** Scroll Y where the hero sits fully open (before the About takeover). */
 function heroRestY(track: HTMLElement) {
   const travel = track.offsetHeight - innerHeight;
   return track.offsetTop + travel * HERO_FULL;
 }
+
+// Over the 3D accent the circle offers "Reshape"; over real controls it steps aside.
+const introLabel = (el: Element) =>
+  el.closest("[data-reshape]")
+    ? "Reshape"
+    : el.closest("button, a")
+      ? null
+      : "Scroll";
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));

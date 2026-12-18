@@ -1,9 +1,10 @@
 "use client";
 
+import { AnimatePresence, motion, type MotionValue } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
-import { studio, type Project } from "@/lib/mock-data";
+import type { Project } from "@/lib/mock-data";
 import styles from "./hero-slider.module.css";
 
 const BEAT_MS = 6500;
@@ -25,12 +26,15 @@ export function HeroSlider({
   projects,
   revealed = true,
   exiting = false,
+  imageY,
 }: {
   projects: Project[];
   /** false while the intro still frames the hero: UI hidden, autoplay held. */
   revealed?: boolean;
   /** true once the About stage takes over: content wipes up and out, autoplay stops. */
   exiting?: boolean;
+  /** Scroll-driven drift for the photos (parallax); the slider is pinned so the parent drives it. */
+  imageY?: MotionValue<string>;
 }) {
   const n = projects.length;
   const [i, setI] = useState(0);
@@ -60,6 +64,7 @@ export function HeroSlider({
         if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
       }}
     >
+      <motion.div style={{ y: imageY }} className={styles.parallax}>
       {projects.map((s, k) => {
         const isCurrent = k === i;
         const isNext = k === (i + 1) % n;
@@ -86,6 +91,7 @@ export function HeroSlider({
           </div>
         );
       })}
+      </motion.div>
 
       <div aria-hidden className={styles.vignette} />
 
@@ -97,7 +103,7 @@ export function HeroSlider({
         <div className={styles.contentInner}>
           <div className={styles.topRow}>
             <h1 className={`display rise ${styles.brandTitle}`}>
-              {studio.name}
+              With us find your <em>Rhythm</em>
             </h1>
 
             <div className={styles.controls}>
@@ -160,12 +166,22 @@ export function HeroSlider({
                 onAnimationEnd={() => go(1)}
               />
             )}
-            <div
+            {/* Old details fade up and out, then the next ones fade up in */}
+            <AnimatePresence mode="wait" initial={false}>
+            <motion.div
               key={`meta-${p.slug}`}
-              className={`rise ${styles.projectMeta}`}
-              style={{ animationDelay: "0.35s" }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className={styles.projectMeta}
             >
-              <p className={styles.projectTitle}>{p.title}</p>
+              <div className={styles.titleRow}>
+                <span className={styles.typeTag}>
+                  {p.category === "Interior" ? "Interior" : "Architecture"}
+                </span>
+                <p className={styles.projectTitle}>{p.title}</p>
+              </div>
 
               <span aria-hidden className={styles.metaDivider} />
 
@@ -183,7 +199,8 @@ export function HeroSlider({
                   <dd className={styles.metaValue}>{p.areaSize}</dd>
                 </div>
               </dl>
-            </div>
+            </motion.div>
+            </AnimatePresence>
 
             <div className={styles.actions}>
               <Link href="/karya" className={styles.btnPrimary}>

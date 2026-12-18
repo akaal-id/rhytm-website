@@ -4,8 +4,27 @@
   height: 100%;
   cursor: grab;
   touch-action: none;
-  overflow: hidden;
   user-select: none;
+}
+
+/* Hit area reaches a little past the building, so "near" it counts */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: -1.5rem;
+}
+
+/* The "Reshape" circle replaces the arrow on mouse/trackpad */
+@media (hover: hover) and (pointer: fine) {
+  .stage,
+  .stage:active {
+    cursor: none;
+  }
+}
+
+.stage:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
 }
 
 .stage:active {

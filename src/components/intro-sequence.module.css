@@ -26,12 +26,11 @@
   gap: 2.25rem;
 }
 
-/* Rotating pavilion accent; decorative only, so it ignores the pointer */
+/* Rotating 3D accent; click it to reshape (see Pavilion3D) */
 .accent {
   width: 7rem;
   height: 7rem;
   margin-bottom: -1rem;
-  pointer-events: none;
 }
 
 .pavilion {
@@ -144,35 +143,4 @@
 
 .noCursor button {
   cursor: pointer;
-}
-
-.cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 4;
-  pointer-events: none;
-}
-
-/* Inner box is centred on the pointer and scales in/out */
-.cursorLabel {
-  display: grid;
-  place-items: center;
-  width: 5rem;
-  height: 5rem;
-  margin: -2.5rem 0 0 -2.5rem;
-  border-radius: 50%;
-  /* Lens: whatever sits underneath turns into a monochrome negative */
-  -webkit-backdrop-filter: invert(1) grayscale(1);
-  backdrop-filter: invert(1) grayscale(1);
-  color: #fff;
-  font-size: 0.625rem;
-  letter-spacing: 0.16em;
-  text-shadow: 0 0 8px rgb(0 0 0 / 0.45);
-  transform: scale(0);
-  transition: transform 0.45s var(--ease-out-expo);
-}
-
-.cursorOn .cursorLabel {
-  transform: scale(1);
 }

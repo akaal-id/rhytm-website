@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
+import { Parallax } from "@/components/parallax";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/mock-data";
@@ -86,14 +87,16 @@ export function GalleryShowcase({ projects }: { projects: Project[] }) {
             }`}
           >
             <div className={`${styles.slideInner} ${isCurrent ? "settle" : ""}`}>
-              <Image
-                src={s.url}
-                alt={isCurrent ? s.alt : ""}
-                fill
-                loading="lazy"
-                sizes="100vw"
-                className={styles.slideImage}
-              />
+              <Parallax>
+                <Image
+                  src={s.url}
+                  alt={isCurrent ? s.alt : ""}
+                  fill
+                  loading="lazy"
+                  sizes="100vw"
+                  className={styles.slideImage}
+                />
+              </Parallax>
             </div>
           </div>
         );

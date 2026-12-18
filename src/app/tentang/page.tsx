@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Parallax } from "@/components/parallax";
 import { CtaBand } from "@/components/cta-band";
 import { Reveal } from "@/components/reveal";
 import { SectionEyebrow } from "@/components/section-eyebrow";
@@ -30,14 +31,16 @@ export default function TentangPage() {
         {featuredProject && (
           <div className={styles.heroImageWrap}>
             <Reveal delay={0.08} y={16} className={styles.heroImageReveal}>
-              <Image
-                src={featuredProject.images[1].url}
-                alt={featuredProject.images[1].alt}
-                fill
-                priority
-                sizes="(min-width: 1360px) 1360px, 100vw"
-                className={styles.heroImage}
-              />
+              <Parallax>
+                <Image
+                  src={featuredProject.images[1].url}
+                  alt={featuredProject.images[1].alt}
+                  fill
+                  priority
+                  sizes="(min-width: 1360px) 1360px, 100vw"
+                  className={styles.heroImage}
+                />
+              </Parallax>
             </Reveal>
           </div>
         )}

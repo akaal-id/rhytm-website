@@ -2,7 +2,7 @@
 
 import { motion, type MotionValue } from "framer-motion";
 import Link from "next/link";
-import { Staff } from "@/components/staff";
+import { Pavilion3D } from "@/components/pavilion-3d";
 import styles from "./about-stage.module.css";
 
 export type Principle = { title: string; text: string };
@@ -31,20 +31,6 @@ export function AboutStage({
         style={{ opacity: pink }}
         className={styles.pink}
       />
-      <motion.div
-        aria-hidden
-        style={{ clipPath: whiteClip }}
-        className={styles.white}
-      />
-
-      {/* Accent strokes: container rails + centre divider, fade in with the pink */}
-      <motion.div
-        aria-hidden
-        style={{ opacity: pink }}
-        className={styles.railsWrap}
-      >
-        <div className={styles.rails} />
-      </motion.div>
 
       <div className={styles.grid}>
         <div
@@ -53,11 +39,12 @@ export function AboutStage({
           }`}
           inert={!contentIn}
         >
-          <div className={styles.staffWrap} aria-hidden>
-            {/* Remount to replay the line-draw each time the panel arrives */}
-            {contentIn && <Staff light />}
+          {/* Same reshaping 3D as the intro, parked in the panel's top corner */}
+          <div className={styles.model}>
+            <Pavilion3D />
           </div>
 
+          <div className={styles.copy}>
           <h2 className={`display text-balance ${styles.heading}`}>
             <span className={styles.wipe}>
               <em>Architecture tuned to natural light,</em> honest materials,
@@ -79,8 +66,12 @@ export function AboutStage({
               </Link>
             </span>
           </p>
+          </div>
         </div>
 
+        {/* White sheet only as tall as the metrics; above it the hero shows through */}
+        <div className={styles.rightCol}>
+          <motion.div style={{ clipPath: whiteClip }} className={styles.white}>
         <ol
           className={`${styles.right} ${metricsIn ? styles.in : ""}`}
           aria-label="Principles"
@@ -99,7 +90,18 @@ export function AboutStage({
             </li>
           ))}
         </ol>
+          </motion.div>
+        </div>
       </div>
+      {/* Accent strokes: drawn last so the white sheet never covers them */}
+      <motion.div
+        aria-hidden
+        style={{ opacity: pink }}
+        className={styles.railsWrap}
+      >
+        <div className={styles.rails} />
+      </motion.div>
+
     </div>
   );
 }

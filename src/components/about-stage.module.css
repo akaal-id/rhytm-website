@@ -6,8 +6,7 @@
   pointer-events: none;
 }
 
-.pink,
-.white {
+.pink {
   position: absolute;
   inset: 0;
 }
@@ -16,14 +15,28 @@
   background-color: var(--color-cobalt);
 }
 
+/* Mobile: right column is a full-screen white sheet covering the pink */
+.rightCol {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
 /* Same surface as the light SectionFrame inner (Disciplines) */
 .white {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background-color: #f7f8f6;
 }
 
 .railsWrap {
   position: absolute;
   inset: 0;
+  pointer-events: none;
   padding-inline: var(--gutter);
 }
 
@@ -42,8 +55,7 @@
   padding-inline: var(--gutter);
 }
 
-.left,
-.right {
+.left {
   position: absolute;
   inset: 0;
   display: flex;
@@ -66,11 +78,25 @@
   opacity: 0;
 }
 
-.staffWrap {
-  --gap: 0.5rem;
-  width: 7rem;
-  height: calc(var(--gap) * 3 + 1px);
-  margin-bottom: 2.5rem;
+/* 3D up in the corner, copy settled at the bottom */
+.left {
+  justify-content: space-between;
+}
+
+.model {
+  align-self: flex-start;
+  width: clamp(9rem, 22vw, 15rem);
+  aspect-ratio: 1;
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.8s var(--ease-out-expo),
+    transform 0.8s var(--ease-out-expo);
+}
+
+.in .model {
+  opacity: 1;
+  transform: none;
 }
 
 /* Triggered wipe: each block rises inside its own box */
@@ -135,6 +161,7 @@
 .right {
   list-style: none;
   margin: 0;
+  padding: 5rem calc(var(--gutter) + 1.25rem);
 }
 
 .metric {
@@ -184,9 +211,6 @@
     right: 50%;
   }
 
-  .white {
-    left: 50%;
-  }
 
   .grid {
     display: grid;
@@ -195,11 +219,26 @@
     margin-inline: auto;
   }
 
-  .left,
-  .right {
+  .left {
     position: relative;
     inset: auto;
     padding: 6rem clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .rightCol {
+    position: relative;
+    inset: auto;
+  }
+
+  /* Desktop: sheet hugs the metrics, sits at the bottom, bleeds to the viewport's right edge */
+  .white {
+    flex: none;
+    margin-right: calc(-1 * max(var(--gutter), (100vw - 1360px) / 2));
+  }
+
+  .right {
+    padding: 4rem clamp(1.5rem, 4vw, 4rem) 6rem;
+    padding-right: calc(clamp(1.5rem, 4vw, 4rem) + max(var(--gutter), (100vw - 1360px) / 2));
   }
 
   /* Side by side on desktop, so nothing gets covered */
@@ -213,6 +252,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .model,
   .wipe,
   .metric {
     transition: none;

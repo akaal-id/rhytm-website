@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Parallax } from "@/components/parallax";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Reveal } from "@/components/reveal";
@@ -58,24 +59,26 @@ export function DisciplinesSection({ rows }: { rows: DisciplineRowData[] }) {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          {rows.map((row, r) =>
-            !seen.has(r)
-              ? null
-              : row.plates.map((p, i) => (
-                  <Image
-                    key={`${r}-${p.url}`}
-                    src={p.url}
-                    alt={r === active && i === slide ? p.alt : ""}
-                    fill
-                    sizes="(min-width: 1024px) 34vw, 100vw"
-                    className={`${styles.previewImage} ${
-                      r === active && i === slide
-                        ? styles.previewImageActive
-                        : ""
-                    }`}
-                  />
-                )),
-          )}
+          <Parallax>
+            {rows.map((row, r) =>
+              !seen.has(r)
+                ? null
+                : row.plates.map((p, i) => (
+                    <Image
+                      key={`${r}-${p.url}`}
+                      src={p.url}
+                      alt={r === active && i === slide ? p.alt : ""}
+                      fill
+                      sizes="(min-width: 1024px) 34vw, 100vw"
+                      className={`${styles.previewImage} ${
+                        r === active && i === slide
+                          ? styles.previewImageActive
+                          : ""
+                      }`}
+                    />
+                  )),
+            )}
+          </Parallax>
 
           {count > 1 && (
             <div className={styles.dots}>

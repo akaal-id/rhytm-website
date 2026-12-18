@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Parallax } from "@/components/parallax";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -65,14 +66,16 @@ export default async function ProjectDetailPage({ params }: Params) {
 
         <div className={styles.coverMedia}>
           <Reveal delay={0.08} y={16} className={styles.coverReveal}>
-            <Image
-              src={project.coverImageUrl}
-              alt={project.coverAlt}
-              fill
-              priority
-              sizes="(min-width: 1360px) 1360px, 100vw"
-              className={styles.coverImage}
-            />
+            <Parallax>
+              <Image
+                src={project.coverImageUrl}
+                alt={project.coverAlt}
+                fill
+                priority
+                sizes="(min-width: 1360px) 1360px, 100vw"
+                className={styles.coverImage}
+              />
+            </Parallax>
           </Reveal>
         </div>
       </SectionFrame>

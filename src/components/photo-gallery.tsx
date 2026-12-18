@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Parallax } from "@/components/parallax";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/reveal";
 import styles from "./photo-gallery.module.css";
@@ -67,17 +68,19 @@ export function PhotoGallery({ images }: { images: Img[] }) {
               }}
               className={styles.item}
             >
-              <Image
-                src={img.url}
-                alt={img.alt}
-                fill
-                sizes={
-                  i % 4 === 0 || i % 4 === 3
-                    ? "100vw"
-                    : "(min-width: 768px) 55vw, 100vw"
-                }
-                className={styles.image}
-              />
+              <Parallax>
+                <Image
+                  src={img.url}
+                  alt={img.alt}
+                  fill
+                  sizes={
+                    i % 4 === 0 || i % 4 === 3
+                      ? "100vw"
+                      : "(min-width: 768px) 55vw, 100vw"
+                  }
+                  className={styles.image}
+                />
+              </Parallax>
             </button>
           </Reveal>
         ))}
