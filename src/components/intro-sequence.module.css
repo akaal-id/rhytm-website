@@ -1,0 +1,178 @@
+/* Pinned scroll track: TOTAL (9) screens of scroll drive intro + About takeover */
+.track {
+  position: relative;
+  height: 1000svh;
+  background-color: var(--color-ground);
+  /* Divider into Disciplines once the pinned About scrolls away */
+  border-bottom: 1px solid rgb(12 13 14 / 0.08);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  /* Sticky is its own stacking context; this ground is what blend modes invert */
+  background-color: var(--color-ground);
+}
+
+.opening {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.25rem;
+}
+
+/* Rotating pavilion accent; decorative only, so it ignores the pointer */
+.accent {
+  width: 7rem;
+  height: 7rem;
+  margin-bottom: -1rem;
+  pointer-events: none;
+}
+
+.pavilion {
+  width: 100%;
+  height: 100%;
+}
+
+/* Text wipes up inside its own line box */
+.mask {
+  overflow: hidden;
+  padding-block: 0.15em;
+}
+
+.line {
+  color: var(--color-ink);
+  letter-spacing: 0.18em;
+}
+
+/* Scroll cue: hairline with a dot travelling down */
+.cue {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 3rem;
+  overflow: hidden;
+  background-color: rgb(12 13 14 / 0.15);
+}
+
+.cue::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 3px;
+  height: 0.75rem;
+  border-radius: 2px;
+  background-color: var(--color-ink);
+  animation: cue-drop 1.8s var(--ease-out-expo) infinite;
+}
+
+@keyframes cue-drop {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(400%);
+  }
+}
+
+.plate {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--frame-w);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  translate: -50% -50%;
+  background-color: rgb(12 13 14 / 0.1);
+}
+
+.plateInner {
+  position: absolute;
+  inset: -12% 0 0;
+}
+
+.plateImage {
+  object-fit: cover;
+}
+
+.heroLayer {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+
+/* Bottom-centre skip: underlined text, inverts against whatever is behind it */
+.skip {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  z-index: 3;
+  translate: -50% 0;
+  padding-block: 0.25rem;
+  border-bottom: 1px solid currentColor;
+  color: #fff;
+  font-size: 0.625rem;
+  mix-blend-mode: difference;
+  transition: opacity 0.4s ease;
+}
+
+.skip:hover {
+  opacity: 0.6;
+}
+
+.skip:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.skipHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Native cursor gives way to the "Scroll" circle while the intro plays */
+.noCursor,
+.noCursor * {
+  cursor: none;
+}
+
+.noCursor button {
+  cursor: pointer;
+}
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Inner box is centred on the pointer and scales in/out */
+.cursorLabel {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  margin: -2.5rem 0 0 -2.5rem;
+  border-radius: 50%;
+  /* Lens: whatever sits underneath turns into a monochrome negative */
+  -webkit-backdrop-filter: invert(1) grayscale(1);
+  backdrop-filter: invert(1) grayscale(1);
+  color: #fff;
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-shadow: 0 0 8px rgb(0 0 0 / 0.45);
+  transform: scale(0);
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.cursorOn .cursorLabel {
+  transform: scale(1);
+}

@@ -55,9 +55,13 @@
   border: 1px solid rgb(255 255 255 / 0.2);
 }
 
+/* All stages stay on one row; narrow screens scroll it sideways */
 .tabList {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(8.5rem, 1fr);
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .tabBtn {
@@ -65,7 +69,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   border-right: 1px solid rgb(255 255 255 / 0.1);
-  border-bottom: 1px solid rgb(255 255 255 / 0.1);
   padding: 0.75rem 0.625rem;
   text-align: left;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -76,12 +79,8 @@
     color 0.2s ease;
 }
 
-.tabBtn:nth-child(2n) {
+.tabBtn:last-child {
   border-right: 0;
-}
-
-.tabBtn:nth-last-child(-n + 2) {
-  border-bottom: 0;
 }
 
 .tabBtn:hover {
@@ -192,19 +191,8 @@
 
 @media (min-width: 640px) {
   .tabList {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .tabBtn {
-    border-bottom: 0;
-  }
-
-  .tabBtn:nth-child(2n) {
-    border-right: 1px solid rgb(255 255 255 / 0.1);
-  }
-
-  .tabBtn:last-child {
-    border-right: 0;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 

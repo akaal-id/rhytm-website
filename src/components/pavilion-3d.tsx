@@ -18,7 +18,7 @@ type BoxSpec = {
   h: number;
   d: number;
   alpha: number;
-  fill?: string;
+  fillAlpha?: number;
 };
 
 const EDGES: [number, number][] = [
@@ -86,13 +86,22 @@ function project(
 }
 
 const PAVILION: BoxSpec[] = [
-  { cx: 0, cy: 38, cz: 0, w: 170, h: 12, d: 124, alpha: 0.45, fill: "rgba(255,255,255,0.05)" },
-  { cx: -22, cy: 0, cz: -10, w: 102, h: 64, d: 86, alpha: 0.7, fill: "rgba(255,255,255,0.08)" },
-  { cx: 34, cy: 8, cz: 18, w: 72, h: 48, d: 68, alpha: 0.58, fill: "rgba(255,255,255,0.06)" },
-  { cx: 6, cy: -40, cz: 4, w: 152, h: 10, d: 106, alpha: 0.9, fill: "rgba(255,255,255,0.12)" },
+  { cx: 0, cy: 38, cz: 0, w: 170, h: 12, d: 124, alpha: 0.45, fillAlpha: 0.05 },
+  { cx: -22, cy: 0, cz: -10, w: 102, h: 64, d: 86, alpha: 0.7, fillAlpha: 0.08 },
+  { cx: 34, cy: 8, cz: 18, w: 72, h: 48, d: 68, alpha: 0.58, fillAlpha: 0.06 },
+  { cx: 6, cy: -40, cz: 4, w: 152, h: 10, d: 106, alpha: 0.9, fillAlpha: 0.12 },
 ];
 
-export function Pavilion3D({ className = "" }: { className?: string }) {
+export function Pavilion3D({
+  className = "",
+  tone = "light",
+}: {
+  className?: string;
+  /** "light" = white lines for dark grounds, "brand" = soft logo magenta (--color-cobalt) for light grounds. */
+  tone?: "light" | "brand";
+}) {
+  const rgb = tone === "brand" ? "215, 40, 146" : "255, 255, 255";
+  const fade = tone === "brand" ? 0.5 : 1;
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -220,8 +229,8 @@ export function Pavilion3D({ className = "" }: { className?: string }) {
       }).sort((a, b) => b.z - a.z);
 
       for (const { box, verts } of sorted) {
-        if (box.fill) {
-          ctx.fillStyle = box.fill;
+        if (box.fillAlpha) {
+          ctx.fillStyle = `rgba(${rgb}, ${box.fillAlpha * fade})`;
           for (const [a, b, c, d] of FACES) {
             ctx.beginPath();
             ctx.moveTo(verts[a].x, verts[a].y);
@@ -234,7 +243,7 @@ export function Pavilion3D({ className = "" }: { className?: string }) {
         }
 
         ctx.lineWidth = 1.2;
-        ctx.strokeStyle = `rgba(255, 255, 255, ${box.alpha})`;
+        ctx.strokeStyle = `rgba(${rgb}, ${box.alpha * fade})`;
         ctx.beginPath();
         for (const [a, b] of EDGES) {
           ctx.moveTo(verts[a].x, verts[a].y);
@@ -272,7 +281,7 @@ export function Pavilion3D({ className = "" }: { className?: string }) {
       io.disconnect();
       ro.disconnect();
     };
-  }, [reduceMotion]);
+  }, [reduceMotion, rgb, fade]);
 
   return (
     <div

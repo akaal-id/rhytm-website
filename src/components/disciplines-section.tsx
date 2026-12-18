@@ -1,41 +1,46 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Reveal } from "@/components/reveal";
 import { SectionFrame } from "@/components/section-frame";
 import styles from "./disciplines-section.module.css";
 
-export type DisciplineCardData = {
+export type DisciplineRowData = {
   title: string;
   href: string;
-  desc: string;
-  plateUrl: string;
-  plateAlt: string;
+  architecture: string;
+  interior: string;
+  plates: { url: string; alt: string }[];
 };
 
-export type DisciplineTabData = {
-  id: "architecture" | "interior";
-  label: string;
-  cards: DisciplineCardData[];
-};
+const SLIDE_MS = 3500;
 
-const EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+export function DisciplinesSection({ rows }: { rows: DisciplineRowData[] }) {
+  const [active, setActive] = useState(0);
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+  // Rows whose photos have been requested; others stay unmounted until first visit.
+  const [seen, setSeen] = useState<Set<number>>(() => new Set([0]));
+  const count = rows[active]?.plates.length ?? 0;
 
-export function DisciplinesSection({
-  disciplines,
-}: {
-  disciplines: DisciplineTabData[];
-}) {
-  const [activeId, setActiveId] = useState<"architecture" | "interior">(
-    disciplines[0]?.id ?? "architecture"
-  );
-  const current =
-    disciplines.find((d) => d.id === activeId) ?? disciplines[0];
+  const selectRow = (i: number) => {
+    if (i === active) return;
+    setActive(i);
+    setSlide(0);
+    setSeen((prev) => (prev.has(i) ? prev : new Set(prev).add(i)));
+  };
 
-  if (!current) return null;
+  // Autoplay the active row's photos; restarts on every manual change.
+  useEffect(() => {
+    if (paused || count < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setSlide((s) => (s + 1) % count), SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [active, slide, paused, count]);
+
+  if (rows.length === 0) return null;
 
   return (
     <SectionFrame>
@@ -47,75 +52,94 @@ export function DisciplinesSection({
         </Reveal>
       </div>
 
-      <div className={styles.tabBar}>
+      <div className={styles.layout}>
         <div
-          role="tablist"
-          aria-label="Design disciplines"
-          className={styles.tabList}
+          className={styles.preview}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
         >
-          {disciplines.map((d) => {
-            const isSelected = d.id === current.id;
-            return (
-              <button
-                key={d.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveId(d.id)}
-                className={`label ${styles.tabBtn} ${
-                  isSelected ? styles.tabBtnActive : ""
-                }`}
-              >
-                {d.label}
-              </button>
-            );
-          })}
+          {rows.map((row, r) =>
+            !seen.has(r)
+              ? null
+              : row.plates.map((p, i) => (
+                  <Image
+                    key={`${r}-${p.url}`}
+                    src={p.url}
+                    alt={r === active && i === slide ? p.alt : ""}
+                    fill
+                    sizes="(min-width: 1024px) 34vw, 100vw"
+                    className={`${styles.previewImage} ${
+                      r === active && i === slide
+                        ? styles.previewImageActive
+                        : ""
+                    }`}
+                  />
+                )),
+          )}
+
+          {count > 1 && (
+            <div className={styles.dots}>
+              {rows[active].plates.map((p, i) => (
+                <button
+                  key={`${active}-${i}-${paused}`}
+                  type="button"
+                  aria-label={`Show photo ${i + 1} of ${count}`}
+                  aria-current={i === slide}
+                  onClick={() => setSlide(i)}
+                  className={styles.dot}
+                >
+                  <span
+                    className={`${styles.dotFill} ${
+                      i === slide ? styles.dotFillActive : ""
+                    } ${i < slide ? styles.dotFillDone : ""} ${
+                      paused ? styles.dotFillPaused : ""
+                    }`}
+                    style={{ animationDuration: `${SLIDE_MS}ms` }}
+                  />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className={styles.index}>
+          <div className={`label ${styles.columnHead}`} aria-hidden>
+            <span />
+            <span>Architecture</span>
+            <span>Interior</span>
+          </div>
+
+          {rows.map((row, i) => (
+            <Link
+              key={row.title}
+              href={row.href}
+              onMouseEnter={() => selectRow(i)}
+              onFocus={() => selectRow(i)}
+              className={`${styles.row} ${i === active ? styles.rowActive : ""}`}
+            >
+              <div className={styles.rowTitle}>
+                <span className={`label ${styles.rowNum}`}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className={`display ${styles.rowName}`}>{row.title}</h3>
+                <span aria-hidden className={styles.rowArrow}>
+                  →
+                </span>
+              </div>
+              <p className={styles.rowDesc}>
+                <span className={`label ${styles.rowDescLabel}`}>
+                  Architecture
+                </span>
+                {row.architecture}
+              </p>
+              <p className={styles.rowDesc}>
+                <span className={`label ${styles.rowDescLabel}`}>Interior</span>
+                {row.interior}
+              </p>
+            </Link>
+          ))}
         </div>
       </div>
-
-      <Reveal y={16}>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={current.id}
-            role="tabpanel"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.32, ease: EXPO }}
-            className={styles.grid}
-          >
-            {current.cards.map((item) => (
-              <Link
-                key={`${current.id}-${item.title}`}
-                href={item.href}
-                className={styles.card}
-              >
-                <div className={styles.cardMedia}>
-                  <Image
-                    src={item.plateUrl}
-                    alt={item.plateAlt}
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className={styles.cardImage}
-                  />
-                </div>
-
-                <div className={styles.cardBody}>
-                  <div className={styles.cardTitleRow}>
-                    <h3 className={`display ${styles.cardTitle}`}>
-                      {item.title}
-                    </h3>
-                    <span aria-hidden className={styles.cardArrow}>
-                      →
-                    </span>
-                  </div>
-                  <p className={styles.cardDesc}>{item.desc}</p>
-                </div>
-              </Link>
-            ))}
-          </motion.div>
-        </AnimatePresence>
-      </Reveal>
     </SectionFrame>
   );
 }

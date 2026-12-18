@@ -140,3 +140,11 @@ body {
     animation: none;
   }
 }
+
+/* Homepage intro owns the screen until the hero opens */
+html[data-intro] [data-site-header],
+html[data-intro] [data-site-footer] {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}

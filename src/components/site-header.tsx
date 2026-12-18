@@ -31,8 +31,12 @@ export function SiteHeader() {
   }, [pathname]);
 
   useEffect(() => {
+    // Homepage intro sets data-hero-top: treat the hero's pinned end as "top of page".
+    const rel = (y: number) =>
+      y - Number(document.documentElement.dataset.heroTop || 0);
+
     lastY.current = window.scrollY;
-    setScrolled(window.scrollY > 40);
+    setScrolled(rel(window.scrollY) > 40);
 
     let ticking = false;
     const onScroll = () => {
@@ -42,11 +46,11 @@ export function SiteHeader() {
         const y = Math.max(0, window.scrollY);
         const delta = y - lastY.current;
 
-        setScrolled(y > 40);
+        setScrolled(rel(y) > 40);
 
-        if (y <= 40) {
+        if (rel(y) <= 40) {
           setHidden(false);
-        } else if (delta > 6 && y > 80) {
+        } else if (delta > 6 && rel(y) > 80) {
           setHidden(true);
         } else if (delta < -6) {
           setHidden(false);
@@ -80,6 +84,7 @@ export function SiteHeader() {
   return (
     <>
       <header
+        data-site-header
         onFocusCapture={() => setHidden(false)}
         className={`${styles.header} ${
           isHidden ? styles.hidden : styles.visible

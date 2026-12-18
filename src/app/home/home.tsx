@@ -2,27 +2,23 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   DisciplinesSection,
-  type DisciplineTabData,
+  type DisciplineRowData,
 } from "@/components/disciplines-section";
-import { HeroSlider } from "@/components/hero-slider";
+import { IntroSequence } from "@/components/intro-sequence";
 import { Reveal } from "@/components/reveal";
 import { SectionEyebrow } from "@/components/section-eyebrow";
 import { SectionFrame } from "@/components/section-frame";
-import {
-  featuredProjects,
-  getProject,
-  projects,
-} from "@/lib/mock-data";
+import { featuredProjects, getProject, projects } from "@/lib/mock-data";
 import styles from "./home.module.css";
 
 const ProcessSection = dynamic(() =>
-  import("@/components/process-section").then((m) => m.ProcessSection)
+  import("@/components/process-section").then((m) => m.ProcessSection),
 );
 const GalleryShowcase = dynamic(() =>
-  import("@/components/gallery-showcase").then((m) => m.GalleryShowcase)
+  import("@/components/gallery-showcase").then((m) => m.GalleryShowcase),
 );
 const FaqCtaSection = dynamic(() =>
-  import("@/components/faq-cta-section").then((m) => m.FaqCtaSection)
+  import("@/components/faq-cta-section").then((m) => m.FaqCtaSection),
 );
 
 const principles = [
@@ -40,130 +36,97 @@ const principles = [
   },
 ];
 
-function pickPlate(slug: string, imageIndex: number) {
-  const proj = getProject(slug) ?? projects[0];
-  return (
-    proj.images[imageIndex] ?? {
-      url: proj.coverImageUrl,
-      alt: proj.coverAlt,
-    }
-  );
-}
+// Each discipline row slides through one project's photo set.
+// Five covers that stack before the hero (the hero's first slide is the sixth).
+const introPhotos = projects
+  .filter((p) => p.slug !== featuredProjects[0]?.slug)
+  .slice(0, 5)
+  .map((p) => ({ url: p.coverImageUrl, alt: p.coverAlt }));
+
+const platesOf = (slug: string) => (getProject(slug) ?? projects[0]).images;
 
 export function Home() {
-  const disciplines: DisciplineTabData[] = [
+  const disciplines: DisciplineRowData[] = [
     {
-      id: "architecture",
-      label: "Architecture",
-      cards: [
-        {
-          title: "Residential",
-          href: "/karya?kategori=Residential",
-          desc: "New homes and structural transformations shaped around solar orientation, natural cross-ventilation, massing, and site contours.",
-          ...(() => {
-            const p = pickPlate("rumah-kanopi", 0);
-            return { plateUrl: p.url, plateAlt: p.alt };
-          })(),
-        },
-        {
-          title: "Commercial",
-          href: "/karya?kategori=Commercial",
-          desc: "Workplaces, retail buildings, and mixed-use structures focused on street presence, clear circulation cores, and durable envelopes.",
-          ...(() => {
-            const p = pickPlate("kantor-lumen", 1);
-            return { plateUrl: p.url, plateAlt: p.alt };
-          })(),
-        },
-        {
-          title: "Hospitality",
-          href: "/karya",
-          desc: "Villas, resorts, and destination venues crafted through masterplanning, guest arrival sequences, and climate-resilient structure.",
-          ...(() => {
-            const p = pickPlate("vila-batu", 1);
-            return { plateUrl: p.url, plateAlt: p.alt };
-          })(),
-        },
-      ],
+      title: "Residential",
+      href: "/karya?kategori=Residential",
+      architecture:
+        "New homes shaped by solar orientation, cross-ventilation, massing, and site contours.",
+      interior:
+        "Calm rooms through zoning, custom joinery, acoustic comfort, and layered light.",
+      plates: platesOf("rumah-kanopi"),
     },
     {
-      id: "interior",
-      label: "Interior",
-      cards: [
-        {
-          title: "Residential",
-          href: "/karya?kategori=Interior",
-          desc: "Calm living spaces shaped through room zoning, custom joinery, acoustic comfort, and warm layered lighting.",
-          ...(() => {
-            const p = pickPlate("loft-atrium", 0);
-            return { plateUrl: p.url, plateAlt: p.alt };
-          })(),
-        },
-        {
-          title: "Commercial",
-          href: "/karya?kategori=Interior",
-          desc: "Offices, studios, and retail interiors engineered around daily workflow, acoustic partitions, custom fixtures, and tactile finishes.",
-          ...(() => {
-            const p = pickPlate("kantor-lumen", 0);
-            return { plateUrl: p.url, plateAlt: p.alt };
-          })(),
-        },
-        {
-          title: "Hospitality",
-          href: "/karya?kategori=Interior",
-          desc: "Restaurants, cafés, and boutique stays choreographed through seating rhythm, bar millwork, service flow, and atmospheric lighting.",
-          ...(() => {
-            const p = pickPlate("kafe-senja", 0);
-            return { plateUrl: p.url, plateAlt: p.alt };
-          })(),
-        },
-      ],
+      title: "Commercial",
+      href: "/karya?kategori=Commercial",
+      architecture:
+        "Workplaces and mixed-use buildings with street presence, clear cores, and durable envelopes.",
+      interior:
+        "Offices, studios, and retail built around daily workflow, fixtures, and tactile finishes.",
+      plates: platesOf("kantor-lumen"),
+    },
+    {
+      title: "Hospitality",
+      href: "/karya",
+      architecture:
+        "Villas, resorts, and venues planned around arrival sequences and climate-resilient structure.",
+      interior:
+        "Cafés and boutique stays choreographed through seating rhythm, millwork, and atmosphere.",
+      plates: platesOf("vila-batu"),
     },
   ];
 
   return (
     <main>
-      <HeroSlider projects={featuredProjects} />
+      <IntroSequence
+        projects={featuredProjects}
+        photos={introPhotos}
+        principles={principles}
+        staticAbout={
+          <>
+            {/* Studio Intro & Principles */}
+            <SectionFrame>
+              <div className={styles.introGrid}>
+                <Reveal className={styles.introHeadingCol}>
+                  <h2 className={`display text-balance ${styles.introHeading}`}>
+                    <em>Architecture tuned to natural light,</em> honest
+                    materials, and quiet space.
+                  </h2>
+                </Reveal>
 
-      {/* Studio Intro & Principles */}
-      <SectionFrame>
-        <div className={styles.introGrid}>
-          <Reveal className={styles.introHeadingCol}>
-            <h2 className={`display text-balance ${styles.introHeading}`}>
-              <em>Architecture tuned to natural light,</em> honest materials,
-              and quiet space.
-            </h2>
-          </Reveal>
+                <Reveal delay={0.08} className={styles.introBodyCol}>
+                  <p className={styles.introBody}>
+                    Rhythm Atelier is an architecture and interior studio
+                    crafting residences, commercial spaces, and interiors. We
+                    believe enduring buildings feel calm, age gracefully, and
+                    stay close to the lives within them.
+                  </p>
+                  <Link href="/tentang" className={styles.introLink}>
+                    About the studio →
+                  </Link>
+                </Reveal>
+              </div>
 
-          <Reveal delay={0.08} className={styles.introBodyCol}>
-            <p className={styles.introBody}>
-              Rhythm Atelier is an architecture and interior studio crafting
-              residences, commercial spaces, and interiors. We believe enduring
-              buildings feel calm, age gracefully, and stay close to the lives
-              within them.
-            </p>
-            <Link href="/tentang" className={styles.introLink}>
-              About the studio →
-            </Link>
-          </Reveal>
-        </div>
-
-        <div className={styles.principlesGrid}>
-          {principles.map((item, idx) => (
-            <div key={item.title} className={styles.principleCell}>
-              <Reveal delay={idx * 0.08}>
-                <h3 className={`display ${styles.principleTitle}`}>
-                  {item.title}
-                </h3>
-                <p className={styles.principleText}>{item.text}</p>
-              </Reveal>
-            </div>
-          ))}
-        </div>
-      </SectionFrame>
+              <div className={styles.principlesGrid}>
+                {principles.map((item, idx) => (
+                  <div key={item.title} className={styles.principleCell}>
+                    <Reveal delay={idx * 0.08}>
+                      <h3 className={`display ${styles.principleTitle}`}>
+                        {item.title}
+                      </h3>
+                      <p className={styles.principleText}>{item.text}</p>
+                    </Reveal>
+                  </div>
+                ))}
+              </div>
+            </SectionFrame>
+          </>
+        }
+      />
 
       <SectionEyebrow num="01" label="Disciplines" />
 
-      <DisciplinesSection disciplines={disciplines} />
+      <DisciplinesSection rows={disciplines} />
 
       <SectionEyebrow />
 

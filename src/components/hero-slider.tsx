@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { studio, type Project } from "@/lib/mock-data";
 import styles from "./hero-slider.module.css";
 
@@ -21,26 +21,26 @@ const Arrow = ({ dir }: { dir: "l" | "r" }) => (
   </svg>
 );
 
-export function HeroSlider({ projects }: { projects: Project[] }) {
+export function HeroSlider({
+  projects,
+  revealed = true,
+  exiting = false,
+}: {
+  projects: Project[];
+  /** false while the intro still frames the hero: UI hidden, autoplay held. */
+  revealed?: boolean;
+  /** true once the About stage takes over: content wipes up and out, autoplay stops. */
+  exiting?: boolean;
+}) {
   const n = projects.length;
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [hover, setHover] = useState(false);
   const touchX = useRef<number | null>(null);
 
   const go = useCallback((d: number) => setI((c) => (c + d + n) % n), [n]);
-  const running = !paused && !hover;
+  // Only the pause button stops the timer (plus the intro/About phases, where the hero is off-stage).
+  const running = !paused && revealed && !exiting;
 
-  useEffect(() => {
-    if (
-      !running ||
-      n < 2 ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    const t = setTimeout(() => go(1), BEAT_MS);
-    return () => clearTimeout(t);
-  }, [i, running, n, go]);
 
   if (n === 0) return null;
   const p = projects[i];
@@ -49,11 +49,9 @@ export function HeroSlider({ projects }: { projects: Project[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="Featured projects"
-      className={`on-photo ${styles.hero}`}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      onFocus={() => setHover(true)}
-      onBlur={() => setHover(false)}
+      className={`on-photo ${styles.hero} ${
+        revealed ? "" : styles.concealed
+      } ${exiting ? styles.exiting : ""}`}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (touchX.current === null) return;
@@ -95,7 +93,7 @@ export function HeroSlider({ projects }: { projects: Project[] }) {
         <div className={styles.rails} />
       </div>
 
-      <div className={styles.contentWrap}>
+      <div className={styles.contentWrap} inert={!revealed || exiting}>
         <div className={styles.contentInner}>
           <div className={styles.topRow}>
             <h1 className={`display rise ${styles.brandTitle}`}>
@@ -150,6 +148,18 @@ export function HeroSlider({ projects }: { projects: Project[] }) {
           </div>
 
           <div className={styles.bottomBar}>
+            {/* Divider doubles as the slide timer: the slide advances when it fills */}
+            {n > 1 && (
+              <span
+                key={`bar-${i}`}
+                aria-hidden
+                className={`${styles.progress} ${
+                  running ? "" : styles.progressPaused
+                }`}
+                style={{ animationDuration: `${BEAT_MS}ms` }}
+                onAnimationEnd={() => go(1)}
+              />
+            )}
             <div
               key={`meta-${p.slug}`}
               className={`rise ${styles.projectMeta}`}

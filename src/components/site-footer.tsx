@@ -19,7 +19,7 @@ const disciplineLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className={`on-cobalt ${styles.footer}`}>
+    <footer data-site-footer className={`on-cobalt ${styles.footer}`}>
       <div className={styles.inner}>
         <div className={styles.mainGrid}>
           <Reveal className={styles.brandCol}>
