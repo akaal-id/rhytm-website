@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Reveal } from "@/components/reveal";
 import styles from "./photo-gallery.module.css";
 
 type Img = { url: string; alt: string };
@@ -46,33 +47,39 @@ export function PhotoGallery({ images }: { images: Img[] }) {
 
   return (
     <>
-      <div className={styles.grid} role="list" aria-label="Galeri foto">
+      <div className={styles.grid} role="list" aria-label="Photo gallery">
         {images.map((img, i) => (
-          <button
+          <Reveal
             key={i}
-            role="listitem"
-            type="button"
-            aria-label={`Buka foto ${i + 1} dari ${n} layar penuh`}
-            onClick={(e) => {
-              opener.current = e.currentTarget;
-              setOpen(i);
-            }}
-            className={`${styles.item} ${
+            delay={(i % 3) * 0.06}
+            y={16}
+            className={`${styles.itemWrap} ${
               layoutClasses[i % layoutClasses.length]
             }`}
           >
-            <Image
-              src={img.url}
-              alt={img.alt}
-              fill
-              sizes={
-                i % 4 === 0 || i % 4 === 3
-                  ? "100vw"
-                  : "(min-width: 768px) 55vw, 100vw"
-              }
-              className={styles.image}
-            />
-          </button>
+            <button
+              role="listitem"
+              type="button"
+              aria-label={`Open photo ${i + 1} of ${n} fullscreen`}
+              onClick={(e) => {
+                opener.current = e.currentTarget;
+                setOpen(i);
+              }}
+              className={styles.item}
+            >
+              <Image
+                src={img.url}
+                alt={img.alt}
+                fill
+                sizes={
+                  i % 4 === 0 || i % 4 === 3
+                    ? "100vw"
+                    : "(min-width: 768px) 55vw, 100vw"
+                }
+                className={styles.image}
+              />
+            </button>
+          </Reveal>
         ))}
       </div>
 
@@ -80,14 +87,14 @@ export function PhotoGallery({ images }: { images: Img[] }) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Galeri layar penuh"
+          aria-label="Fullscreen gallery"
           className={`on-photo ${styles.lightbox}`}
         >
           <button
             ref={closeBtn}
             type="button"
             onClick={close}
-            aria-label="Tutup"
+            aria-label="Close"
             className={`on-photo ${styles.ctl} ${styles.ctlClose}`}
           >
             <svg
@@ -105,7 +112,7 @@ export function PhotoGallery({ images }: { images: Img[] }) {
               <button
                 type="button"
                 onClick={() => step(-1)}
-                aria-label="Foto sebelumnya"
+                aria-label="Previous photo"
                 className={`on-photo ${styles.ctl} ${styles.ctlPrev}`}
               >
                 <svg
@@ -121,7 +128,7 @@ export function PhotoGallery({ images }: { images: Img[] }) {
               <button
                 type="button"
                 onClick={() => step(1)}
-                aria-label="Foto berikutnya"
+                aria-label="Next photo"
                 className={`on-photo ${styles.ctl} ${styles.ctlNext}`}
               >
                 <svg

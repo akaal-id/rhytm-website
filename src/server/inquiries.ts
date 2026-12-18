@@ -29,10 +29,10 @@ export function validateInquiry(raw: unknown):
     projectSlug: clean(b.projectSlug, 120) || undefined,
   };
   const errors: Record<string, string> = {};
-  if (data.name.length < 2) errors.name = "Nama wajib diisi.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.email = "Email tidak valid.";
-  if (data.phone && !/^[+\d][\d\s-]{6,}$/.test(data.phone)) errors.phone = "Nomor tidak valid.";
-  if (data.message.length < 10) errors.message = "Pesan minimal 10 karakter.";
+  if (data.name.length < 2) errors.name = "Name is required.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.email = "Please enter a valid email.";
+  if (data.phone && !/^[+\d][\d\s-]{6,}$/.test(data.phone)) errors.phone = "Please enter a valid phone number.";
+  if (data.message.length < 10) errors.message = "Message must be at least 10 characters.";
   return Object.keys(errors).length ? { ok: false, errors } : { ok: true, data };
 }
 

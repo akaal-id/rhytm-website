@@ -3,7 +3,7 @@
 import { useState } from "react";
 import styles from "./inquiry-form.module.css";
 
-const types = ["Rumah", "Komersial", "Interior", "Lainnya"];
+const types = ["Residential", "Commercial", "Interior", "Other"];
 
 type Errors = Partial<Record<"name" | "contact" | "message", string>>;
 
@@ -27,14 +27,14 @@ export function InquiryForm({
     const data = Object.fromEntries(f.entries()) as Record<string, string>;
     if (data.website) return;
     const next: Errors = {};
-    if (data.name.trim().length < 2) next.name = "Tulis nama Anda.";
+    if (data.name.trim().length < 2) next.name = "Please enter your name.";
     if (
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.contact.trim()) &&
       !/^[+\d][\d\s-]{7,}$/.test(data.contact.trim())
     )
-      next.contact = "Isi email atau nomor WhatsApp yang valid.";
+      next.contact = "Please enter a valid email or WhatsApp number.";
     if (data.message.trim().length < 10)
-      next.message = "Ceritakan kebutuhan Anda, minimal 10 karakter.";
+      next.message = "Tell us a bit about your needs (minimum 10 characters).";
     setErrors(next);
     if (Object.keys(next).length) return;
     setStatus("sending");
@@ -46,11 +46,10 @@ export function InquiryForm({
     return (
       <div role="status" className={styles.sent}>
         <p className={`display ${styles.sentTitle}`}>
-          Permintaan Anda terkirim.
+          Your inquiry has been sent.
         </p>
         <p className={styles.sentBody}>
-          Terima kasih. Kami akan menghubungi Anda lewat kontak yang Anda
-          tulis.
+          Thank you. We will reply through the contact details you provided.
         </p>
       </div>
     );
@@ -67,13 +66,13 @@ export function InquiryForm({
     <form onSubmit={onSubmit} noValidate className={styles.form}>
       {projectTitle && (
         <p className={styles.projectRef}>
-          Menanyakan proyek:{" "}
+          Inquiring about:{" "}
           <span className={styles.projectRefName}>{projectTitle}</span>
         </p>
       )}
       <div className={styles.honeypot} aria-hidden>
         <label>
-          Situs web{" "}
+          Website{" "}
           <input
             type="text"
             name="website"
@@ -84,7 +83,7 @@ export function InquiryForm({
       </div>
       <div>
         <label htmlFor="name" className="label">
-          Nama
+          Name
         </label>
         <input
           id="name"
@@ -98,7 +97,7 @@ export function InquiryForm({
       </div>
       <div>
         <label htmlFor="contact" className="label">
-          Email atau WhatsApp
+          Email or WhatsApp
         </label>
         <input
           id="contact"
@@ -111,7 +110,7 @@ export function InquiryForm({
         {err("e-contact", errors.contact)}
       </div>
       <fieldset>
-        <legend className="label">Jenis proyek</legend>
+        <legend className="label">Project type</legend>
         <div className={styles.chips}>
           {types.map((t) => (
             <label key={t} className={styles.chipLabel}>
@@ -129,7 +128,7 @@ export function InquiryForm({
       </fieldset>
       <div>
         <label htmlFor="message" className="label">
-          Pesan singkat
+          Brief message
         </label>
         <textarea
           id="message"
@@ -146,7 +145,7 @@ export function InquiryForm({
         disabled={status === "sending"}
         className={styles.submitBtn}
       >
-        {status === "sending" ? "Mengirim…" : "Kirim permintaan"}
+        {status === "sending" ? "Sending…" : "Send inquiry"}
       </button>
     </form>
   );

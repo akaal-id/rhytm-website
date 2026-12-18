@@ -1,30 +1,25 @@
 .header {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
   gap: 1.5rem;
-  padding: 3.5rem 1.5rem;
+  padding: 3.25rem 1rem;
+  text-align: center;
 }
 
 .headline {
+  margin-inline: auto;
   max-width: 42rem;
   font-size: 1.5rem;
   line-height: 1.28;
+  color: rgb(255 255 255 / 0.5);
   text-wrap: balance;
-}
-
-.headlineLead {
-  color: #ffffff;
-}
-
-.headlineMuted {
-  font-weight: 400;
-  color: rgb(255 255 255 / 0.45);
 }
 
 .ctaLink {
   flex-shrink: 0;
-  align-self: flex-start;
+  align-self: center;
   border-bottom: 1px solid rgb(255 255 255 / 0.3);
   padding-bottom: 0.25rem;
   font-size: 0.875rem;
@@ -71,10 +66,10 @@
   white-space: nowrap;
   border-right: 1px solid rgb(255 255 255 / 0.1);
   border-bottom: 1px solid rgb(255 255 255 / 0.1);
-  padding: 0.875rem 1rem;
+  padding: 0.75rem 0.625rem;
   text-align: left;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   color: rgb(255 255 255 / 0.4);
   transition:
     background-color 0.2s ease,
@@ -136,7 +131,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 2.5rem 1.5rem;
+  padding: 2.75rem 1rem;
 }
 
 .motionWrap {
@@ -215,9 +210,7 @@
 
 @media (min-width: 768px) {
   .header {
-    flex-direction: row;
-    align-items: flex-end;
-    padding: 4rem 2.5rem;
+    padding: 5rem 2.5rem;
   }
 
   .headline {
@@ -225,7 +218,7 @@
   }
 
   .ctaLink {
-    align-self: flex-end;
+    align-self: center;
   }
 
   .tabBar {
@@ -238,6 +231,7 @@
 
   .tabBtn {
     padding-inline: 1.5rem;
+    font-size: 0.75rem;
   }
 
   .stageGrid {
@@ -259,6 +253,6 @@
 
   .centerPanel {
     grid-column: span 6 / span 6;
-    padding: 3rem 2.5rem;
+    padding: 4rem 2.5rem;
   }
 }

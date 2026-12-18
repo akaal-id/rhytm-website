@@ -8,7 +8,7 @@ import styles from "./faq-cta-section.module.css";
 
 const faqs = [
   {
-    q: "What types of projects does Rhytm take on?",
+    q: "What types of projects does Rhythm Atelier take on?",
     a: "We design private residences, boutique commercial spaces (cafes, hospitality, studios, and offices), and standalone interior architecture. We work on both new builds and thoughtful renovations.",
   },
   {
@@ -46,8 +46,7 @@ export function FaqCtaSection() {
       <div className={styles.header}>
         <Reveal>
           <h2 className={`display ${styles.heading}`}>
-            <span className={styles.headingMain}>Questions, </span>
-            <span className={styles.headingMuted}>and your next space.</span>
+            <em>Questions,</em> and your next space.
           </h2>
         </Reveal>
       </div>

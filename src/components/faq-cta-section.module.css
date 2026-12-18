@@ -1,6 +1,9 @@
 .header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-bottom: 1px solid rgb(255 255 255 / 0.1);
-  padding: 3rem 1.5rem;
+  padding: 3.25rem 1rem;
   text-align: center;
 }
 
@@ -9,16 +12,8 @@
   max-width: 42rem;
   font-size: 1.5rem;
   line-height: 1.2;
+  color: rgb(255 255 255 / 0.5);
   text-wrap: balance;
-}
-
-.headingMain {
-  color: #ffffff;
-}
-
-.headingMuted {
-  font-weight: 400;
-  color: rgb(255 255 255 / 0.45);
 }
 
 .grid {
@@ -38,7 +33,7 @@
 }
 
 .pavilion {
-  height: 260px;
+  height: 210px;
   width: 100%;
 }
 
@@ -47,7 +42,7 @@
   flex: 1;
   flex-direction: column;
   justify-content: space-between;
-  padding: 2.5rem 1.5rem;
+  padding: 2.5rem 1rem;
 }
 
 .ctaHeading {
@@ -187,15 +182,15 @@
   width: 100%;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.5rem;
+  gap: 1rem;
+  padding: 1.25rem 1rem;
   text-align: left;
 }
 
 .faqQuestionWrap {
   display: flex;
   align-items: baseline;
-  gap: 1.25rem;
+  gap: 0.875rem;
 }
 
 .faqNum {
@@ -266,8 +261,8 @@
 
 .faqAnswerInner {
   display: flex;
-  gap: 1.25rem;
-  padding: 0 1.5rem 1.75rem;
+  gap: 0.875rem;
+  padding: 0 1rem 1.5rem;
 }
 
 .faqSpacer {
@@ -295,7 +290,7 @@
 
 @media (min-width: 768px) {
   .header {
-    padding: 4rem 2.5rem;
+    padding: 5rem 2.5rem;
   }
 
   .heading {
@@ -307,7 +302,7 @@
   }
 
   .ctaWrap {
-    padding: 3rem 2.5rem;
+    padding: 3.5rem 2.5rem;
   }
 
   .ctaHeading {

@@ -3,11 +3,18 @@
   gap: 1rem;
 }
 
-.item {
+.itemWrap {
   position: relative;
-  cursor: zoom-in;
   overflow: hidden;
   background-color: rgb(12 13 14 / 0.1);
+}
+
+.item {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
 }
 
 .spanWide {

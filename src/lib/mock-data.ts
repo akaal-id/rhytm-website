@@ -1,5 +1,5 @@
-// Data tiruan. Foto adalah foto stok sementara (Unsplash); ganti dengan foto proyek asli.
-export type Category = "Rumah" | "Komersial" | "Interior";
+// Mock data. Stock photos (Unsplash) are temporary placeholders; replace with real project photography.
+export type Category = "Residential" | "Commercial" | "Interior";
 
 export type Project = {
   slug: string;
@@ -19,18 +19,18 @@ const U = (id: string) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1800&q=75`;
 
 const P = {
-  dusk: [U("1600585154340-be6161a56a0c"), "Rumah dua lantai berpanel kayu gelap menyala hangat saat senja, di bawah pohon eukaliptus besar"],
-  timber: [U("1600566753190-17f0baa2a6c3"), "Rumah berfasad kayu dan panel hitam dengan pintu kaca tinggi dan atap miring"],
-  villa: [U("1600596542815-ffad4c1539a9"), "Vila putih bertingkat dengan pagar kaca di tepi kolam renang biru"],
-  pavilion: [U("1512917774080-9991f1c4c750"), "Paviliun putih beratap datar membuka ke kolam dan taman"],
-  office: [U("1497366216548-37526070297c"), "Koridor kantor panjang dengan partisi kaca berbingkai hitam"],
-  dining: [U("1559329007-40df8a9345d8"), "Ruang makan restoran dilihat dari atas dengan lantai inlay diagonal"],
-  towers: [U("1486406146926-c627a92ad1ab"), "Menara kaca gelap dilihat dari bawah menembus langit"],
-  living: [U("1600607687939-ce8a6c25118c"), "Ruang keluarga dengan dinding kayu dan bukaan kaca besar"],
-  deck: [U("1604014237800-1c9102c219da"), "Ruang duduk terbuka menyatu dengan dek kayu dan dinding kayu"],
-  lounge: [U("1524758631624-e2822e304c36"), "Interior berbingkai kayu pucat dengan kursi santai dan lampu busur"],
-  parquet: [U("1493809842364-78817add7ffb"), "Ruang tamu berlantai parket tulang ikan dengan sofa biru"],
-  sofa: [U("1618221195710-dd6b41faaea6"), "Ruang tamu dengan sofa abu-abu, lampu busur, dan jendela panjang"],
+  dusk: [U("1600585154340-be6161a56a0c"), "Two-story dark timber house glowing warmly at dusk beneath a mature eucalyptus tree"],
+  timber: [U("1600566753190-17f0baa2a6c3"), "Timber and black-paneled residence with tall glass doors and a pitched roof"],
+  villa: [U("1600596542815-ffad4c1539a9"), "Stepped white villa with glass balustrades beside a blue swimming pool"],
+  pavilion: [U("1512917774080-9991f1c4c750"), "Flat-roofed white pavilion opening onto a pool and landscaped garden"],
+  office: [U("1497366216548-37526070297c"), "Long office corridor lined with black-framed glass partitions"],
+  dining: [U("1559329007-40df8a9345d8"), "Overhead view of a restaurant dining room with diagonal inlaid flooring"],
+  towers: [U("1486406146926-c627a92ad1ab"), "Dark glass towers rising upward against the sky"],
+  living: [U("1600607687939-ce8a6c25118c"), "Living space with warm timber walls and expansive glazing"],
+  deck: [U("1604014237800-1c9102c219da"), "Open sitting area flowing onto a timber deck and wood-clad wall"],
+  lounge: [U("1524758631624-e2822e304c36"), "Pale timber-framed interior with lounge chairs and an arc floor lamp"],
+  parquet: [U("1493809842364-78817add7ffb"), "Herringbone parquet living room anchored by a deep blue sofa"],
+  sofa: [U("1618221195710-dd6b41faaea6"), "Living room with a grey sofa, arc lamp, and full-width windows"],
 } as const;
 
 type Pic = readonly [string, string];
@@ -38,87 +38,150 @@ const imgs = (...p: Pic[]) => p.map(([url, alt]) => ({ url, alt }));
 
 export const studio = {
   name: "Rhythm Atelier",
-  tagline: "Arsitektur yang berirama dengan cahaya dan ruang.",
+  tagline: "Architecture tuned to natural light, honest materials, and quiet space.",
 };
 
 export const contact = {
-  email: "halo@rhytm.example",
+  email: "hello@rhytm.example",
   whatsapp: "+62 812 0000 0000",
   instagram: "@rhytm.studio",
-  address: "Jl. Contoh Raya No. 12, Bandung",
+  address: "Jl. Contoh Raya No. 12, Bandung, Indonesia",
 };
 
 export const about = {
   profile:
-    "Rhytm adalah studio arsitektur kecil yang merancang rumah, ruang komersial, dan interior. Kami percaya bangunan yang baik terasa tenang, jujur pada materialnya, dan dekat dengan penghuninya.",
+    "Rhythm Atelier is an architecture and interior studio crafting residences, commercial spaces, and interiors. We believe enduring buildings feel calm, honest in their materials, and close to the lives within them.",
   philosophy: [
-    { title: "Cahaya lebih dulu", text: "Setiap rancangan dimulai dari arah matahari dan bayangan, bukan dari bentuk." },
-    { title: "Material jujur", text: "Kayu, beton, dan kaca dibiarkan tampil apa adanya dan menua dengan baik." },
-    { title: "Ruang yang bernapas", text: "Bukaan, ketinggian, dan jeda dirancang agar ruang terasa lapang tanpa harus luas." },
+    {
+      title: "Light comes first",
+      text: "Every design begins with solar orientation, natural airflow, and shadow rather than outward form.",
+    },
+    {
+      title: "Honest materials",
+      text: "Timber, concrete, stone, and glass are left expressive and allowed to weather gracefully over time.",
+    },
+    {
+      title: "Rooms that breathe",
+      text: "Openings, ceiling height, and quiet pauses make spaces feel generous without excess footprint.",
+    },
   ],
   team: [
-    { name: "Nadia Pratama", role: "Arsitek Utama" },
-    { name: "Raka Wijaya", role: "Arsitek" },
-    { name: "Sekar Lestari", role: "Desainer Interior" },
+    { name: "Nadia Pratama", role: "Principal Architect" },
+    { name: "Raka Wijaya", role: "Architect" },
+    { name: "Sekar Lestari", role: "Interior Designer" },
   ],
 };
 
-export const categories = ["Rumah", "Komersial", "Interior"] as const;
+export const categories = ["Residential", "Commercial", "Interior"] as const;
 
 type Seed = Omit<Project, "coverImageUrl" | "coverAlt" | "images"> & { pics: Pic[] };
 
 const seeds: Seed[] = [
   {
-    slug: "rumah-kanopi", title: "Rumah Kanopi", category: "Rumah", location: "Bandung", year: 2025, areaSize: "240 m²", isFeatured: true,
+    slug: "rumah-kanopi",
+    title: "Canopy House",
+    category: "Residential",
+    location: "Bandung",
+    year: 2025,
+    areaSize: "240 m²",
+    isFeatured: true,
     designStory: {
-      background: "Keluarga muda ingin rumah yang terasa seperti berteduh di bawah pohon besar di lahan mereka, tanpa menebangnya.",
-      concept: "Dua massa bertumpuk mengitari pohon. Atap menjorok menjadi kanopi, dan ruang keluarga membuka penuh ke halaman.",
-      material: "Panel kayu tegak, rangka baja hitam, dan kaca bening. Cahaya sore menyala dari dalam.",
+      background:
+        "A young family wanted a home that felt like sheltering beneath the mature tree already standing on their plot, without cutting it down.",
+      concept:
+        "Two stacked volumes wrap gently around the trunk. Deep overhanging eaves act as a canopy while the living room opens completely to the garden.",
+      material:
+        "Vertical timber cladding, blackened steel framing, and clear glazing that lets evening light glow warmly from within.",
     },
     pics: [P.dusk, P.timber, P.deck, P.living],
   },
   {
-    slug: "kafe-senja", title: "Kafe Senja", category: "Komersial", location: "Yogyakarta", year: 2024, areaSize: "120 m²", isFeatured: true,
+    slug: "kafe-senja",
+    title: "Dusk Café",
+    category: "Commercial",
+    location: "Yogyakarta",
+    year: 2024,
+    areaSize: "120 m²",
+    isFeatured: true,
     designStory: {
-      background: "Pemilik ingin kafe yang ramai di sore hari tetapi tetap nyaman untuk duduk lama.",
-      concept: "Denah mengelilingi satu lantai inlay diagonal; meja disusun mengikuti garis lantai agar ruang terbaca dari mana pun.",
-      material: "Lantai inlay kayu dan marmer gelap, kursi rotan, dan lampu gantung kuningan.",
+      background:
+        "The owners envisioned a café that feels lively in the late afternoon while remaining calm and unhurried for guests who stay for hours.",
+      concept:
+        "The plan revolves around a diagonal inlaid floor axis; tables follow those lines so the entire room reads clearly from every threshold.",
+      material:
+        "Inlaid timber and dark marble flooring, woven rattan seating, and brushed brass pendant fixtures.",
     },
     pics: [P.dining, P.lounge, P.sofa, P.office],
   },
   {
-    slug: "loft-atrium", title: "Loft Atrium", category: "Interior", location: "Jakarta", year: 2025, areaSize: "85 m²", isFeatured: true,
+    slug: "loft-atrium",
+    title: "Atrium Loft",
+    category: "Interior",
+    location: "Jakarta",
+    year: 2025,
+    areaSize: "85 m²",
+    isFeatured: true,
     designStory: {
-      background: "Unit sempit di lantai tinggi, dengan satu sisi kaca dan tiga sisi dinding mati.",
-      concept: "Dinding kayu menjadi tulang punggung yang mengatur sirkulasi; furnitur rendah menjaga garis pandang ke luar.",
-      material: "Kayu oak, plester abu muda, dan karpet wol tebal untuk meredam gema.",
+      background:
+        "A compact high-rise apartment defined by a single glazed elevation and three solid perimeter walls.",
+      concept:
+        "A continuous timber spine organizes storage and circulation, while low-slung furniture preserves long sightlines toward the city horizon.",
+      material:
+        "Natural white oak, pale lime plaster, and dense wool rugs to soften room acoustics.",
     },
     pics: [P.living, P.parquet, P.sofa, P.deck],
   },
   {
-    slug: "rumah-teras", title: "Rumah Teras", category: "Rumah", location: "Malang", year: 2023, areaSize: "190 m²", isFeatured: false,
+    slug: "rumah-teras",
+    title: "Terrace House",
+    category: "Residential",
+    location: "Malang",
+    year: 2023,
+    areaSize: "190 m²",
+    isFeatured: false,
     designStory: {
-      background: "Lahan sempit menghadap jalan ramai; penghuni menginginkan privasi tanpa kehilangan udara.",
-      concept: "Fasad tertutup kayu di jalan, tetapi bagian dalam membuka ke teras dan halaman belakang secara bertingkat.",
-      material: "Kayu cuaca, panel baja hitam, dan batu kali di halaman.",
+      background:
+        "Set on a narrow plot facing a busy street, the homeowners sought acoustic privacy without sacrificing cross-ventilation.",
+      concept:
+        "A quiet timber screen shields the street facade while the interior steps open toward planted terraces and a rear courtyard.",
+      material:
+        "Weathered teak, matte black steel panels, and split river stone across the courtyard.",
     },
     pics: [P.timber, P.pavilion, P.deck, P.villa],
   },
   {
-    slug: "kantor-lumen", title: "Kantor Lumen", category: "Komersial", location: "Surabaya", year: 2024, areaSize: "420 m²", isFeatured: false,
+    slug: "kantor-lumen",
+    title: "Lumen Office",
+    category: "Commercial",
+    location: "Surabaya",
+    year: 2024,
+    areaSize: "420 m²",
+    isFeatured: false,
     designStory: {
-      background: "Perusahaan rintisan butuh kantor yang bisa tumbuh dari 20 ke 50 orang tanpa direnovasi ulang.",
-      concept: "Satu koridor panjang dengan partisi kaca yang bisa dibuka atau ditutup; ruang rapat berjejer seperti ruas.",
-      material: "Beton poles, kaca bingkai hitam, dan plafon kayu bergaris.",
+      background:
+        "A growing technology company needed a workspace able to scale from 20 to 50 people without disruptive demolition.",
+      concept:
+        "A single daylight spine connects modular glass-partitioned bays, allowing meeting rooms and studios to expand or subdivide cleanly.",
+      material:
+        "Honed concrete floors, slim black-framed glazing, and slatted timber acoustic ceilings.",
     },
     pics: [P.office, P.towers, P.lounge, P.dining],
   },
   {
-    slug: "vila-batu", title: "Vila Batu", category: "Rumah", location: "Batu", year: 2022, areaSize: "310 m²", isFeatured: false,
+    slug: "vila-batu",
+    title: "Stone Villa",
+    category: "Residential",
+    location: "Batu",
+    year: 2022,
+    areaSize: "310 m²",
+    isFeatured: false,
     designStory: {
-      background: "Vila akhir pekan di lereng dengan pandangan ke lembah dan kolam sebagai pusat kegiatan.",
-      concept: "Tiga lantai bergeser agar tiap kamar punya teras sendiri; kolam memantulkan cahaya ke dinding putih.",
-      material: "Plester putih, kaca tanpa bingkai, dan keramik mozaik biru di kolam.",
+      background:
+        "A hillside weekend retreat overlooking the valley, centered around shared outdoor living and a lap pool.",
+      concept:
+        "Three shifted levels give each bedroom its own private terrace while the pool reflects afternoon daylight across white plaster walls.",
+      material:
+        "Troweled white plaster, frameless glass railings, and deep cobalt mosaic tile.",
     },
     pics: [P.villa, P.pavilion, P.dusk, P.timber],
   },
@@ -146,7 +209,7 @@ export function getNeighbours(slug: string) {
   };
 }
 
-/** Nomor takt: "T.01" untuk proyek ke-1. */
+/** Takt number: "T.01" for the first project. */
 export const takt = (slug: string) => {
   const i = projects.findIndex((p) => p.slug === slug);
   return `T.${String(i + 1).padStart(2, "0")}`;

@@ -1,14 +1,17 @@
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import Link from "next/link";
+import {
+  DisciplinesSection,
+  type DisciplineTabData,
+} from "@/components/disciplines-section";
 import { HeroSlider } from "@/components/hero-slider";
 import { Reveal } from "@/components/reveal";
+import { SectionEyebrow } from "@/components/section-eyebrow";
 import { SectionFrame } from "@/components/section-frame";
 import {
-  categories,
   featuredProjects,
+  getProject,
   projects,
-  type Category,
 } from "@/lib/mock-data";
 import styles from "./home.module.css";
 
@@ -37,37 +40,85 @@ const principles = [
   },
 ];
 
-const disciplineInfo: Record<Category, { label: string; desc: string }> = {
-  Rumah: {
-    label: "Residential",
-    desc: "Private homes shaped around daylight, cross-ventilation, and the daily cadence of family life.",
-  },
-  Komersial: {
-    label: "Commercial",
-    desc: "Hospitality, retail, and workspaces defined by intuitive circulation and tactile material presence.",
-  },
-  Interior: {
-    label: "Interior",
-    desc: "Calm spatial compositions balancing proportion, acoustic warmth, joinery, and considered lighting.",
-  },
-};
+function pickPlate(slug: string, imageIndex: number) {
+  const proj = getProject(slug) ?? projects[0];
+  return (
+    proj.images[imageIndex] ?? {
+      url: proj.coverImageUrl,
+      alt: proj.coverAlt,
+    }
+  );
+}
 
 export function Home() {
-  const disciplineCards = categories.map((cat) => {
-    const matching = projects.filter((p) => p.category === cat);
-    const ref = matching[0] ?? projects[0];
-    const plate = ref.images[1] ?? {
-      url: ref.coverImageUrl,
-      alt: ref.coverAlt,
-    };
-    return {
-      category: cat,
-      label: disciplineInfo[cat].label,
-      desc: disciplineInfo[cat].desc,
-      plateUrl: plate.url,
-      plateAlt: plate.alt,
-    };
-  });
+  const disciplines: DisciplineTabData[] = [
+    {
+      id: "architecture",
+      label: "Architecture",
+      cards: [
+        {
+          title: "Residential",
+          href: "/karya?kategori=Residential",
+          desc: "New homes and structural transformations shaped around solar orientation, natural cross-ventilation, massing, and site contours.",
+          ...(() => {
+            const p = pickPlate("rumah-kanopi", 0);
+            return { plateUrl: p.url, plateAlt: p.alt };
+          })(),
+        },
+        {
+          title: "Commercial",
+          href: "/karya?kategori=Commercial",
+          desc: "Workplaces, retail buildings, and mixed-use structures focused on street presence, clear circulation cores, and durable envelopes.",
+          ...(() => {
+            const p = pickPlate("kantor-lumen", 1);
+            return { plateUrl: p.url, plateAlt: p.alt };
+          })(),
+        },
+        {
+          title: "Hospitality",
+          href: "/karya",
+          desc: "Villas, resorts, and destination venues crafted through masterplanning, guest arrival sequences, and climate-resilient structure.",
+          ...(() => {
+            const p = pickPlate("vila-batu", 1);
+            return { plateUrl: p.url, plateAlt: p.alt };
+          })(),
+        },
+      ],
+    },
+    {
+      id: "interior",
+      label: "Interior",
+      cards: [
+        {
+          title: "Residential",
+          href: "/karya?kategori=Interior",
+          desc: "Calm living spaces shaped through room zoning, custom joinery, acoustic comfort, and warm layered lighting.",
+          ...(() => {
+            const p = pickPlate("loft-atrium", 0);
+            return { plateUrl: p.url, plateAlt: p.alt };
+          })(),
+        },
+        {
+          title: "Commercial",
+          href: "/karya?kategori=Interior",
+          desc: "Offices, studios, and retail interiors engineered around daily workflow, acoustic partitions, custom fixtures, and tactile finishes.",
+          ...(() => {
+            const p = pickPlate("kantor-lumen", 0);
+            return { plateUrl: p.url, plateAlt: p.alt };
+          })(),
+        },
+        {
+          title: "Hospitality",
+          href: "/karya?kategori=Interior",
+          desc: "Restaurants, cafés, and boutique stays choreographed through seating rhythm, bar millwork, service flow, and atmospheric lighting.",
+          ...(() => {
+            const p = pickPlate("kafe-senja", 0);
+            return { plateUrl: p.url, plateAlt: p.alt };
+          })(),
+        },
+      ],
+    },
+  ];
 
   return (
     <main>
@@ -78,10 +129,8 @@ export function Home() {
         <div className={styles.introGrid}>
           <Reveal className={styles.introHeadingCol}>
             <h2 className={`display text-balance ${styles.introHeading}`}>
-              <span>Architecture tuned to natural light, </span>
-              <span className={styles.introHeadingMuted}>
-                honest materials, and quiet space.
-              </span>
+              <em>Architecture tuned to natural light,</em> honest materials,
+              and quiet space.
             </h2>
           </Reveal>
 
@@ -112,67 +161,23 @@ export function Home() {
         </div>
       </SectionFrame>
 
-      {/* Disciplines */}
-      <SectionFrame>
-        <div className={styles.disciplinesHeader}>
-          <Reveal>
-            <h2 className={`display ${styles.disciplinesTitle}`}>
-              Spaces we design
-            </h2>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <Link href="/karya" className={styles.disciplinesLink}>
-              View all works →
-            </Link>
-          </Reveal>
-        </div>
+      <SectionEyebrow num="01" label="Disciplines" />
 
-        <div className={styles.disciplinesGrid}>
-          {disciplineCards.map((item, idx) => (
-            <Link
-              key={item.category}
-              href={`/karya?kategori=${encodeURIComponent(item.category)}`}
-              className={styles.disciplineCard}
-            >
-              <div className={styles.cardMedia}>
-                <Reveal
-                  delay={idx * 0.08}
-                  y={16}
-                  className={styles.cardMediaReveal}
-                >
-                  <Image
-                    src={item.plateUrl}
-                    alt={item.plateAlt}
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className={styles.cardImage}
-                  />
-                </Reveal>
-              </div>
+      <DisciplinesSection disciplines={disciplines} />
 
-              <div className={styles.cardBody}>
-                <Reveal delay={idx * 0.08 + 0.06} y={14}>
-                  <div className={styles.cardTitleRow}>
-                    <h3 className={`display ${styles.cardTitle}`}>
-                      {item.label}
-                    </h3>
-                    <span aria-hidden className={styles.cardArrow}>
-                      →
-                    </span>
-                  </div>
-                  <p className={styles.cardDesc}>{item.desc}</p>
-                </Reveal>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </SectionFrame>
+      <SectionEyebrow />
+
+      <SectionEyebrow num="02" label="Process" variant="dark" />
 
       <ProcessSection />
 
       <GalleryShowcase projects={projects} />
 
+      <SectionEyebrow num="03" label="Questions" variant="dark" />
+
       <FaqCtaSection />
+
+      <SectionEyebrow variant="dark" />
     </main>
   );
 }

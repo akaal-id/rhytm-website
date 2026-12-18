@@ -1,0 +1,97 @@
+.band {
+  padding-inline: var(--gutter);
+}
+
+.light {
+  background-color: var(--color-ground);
+  border-bottom: 1px solid rgb(12 13 14 / 0.08);
+}
+
+.dark {
+  background-color: var(--color-ink);
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.cobalt {
+  background-color: var(--color-cobalt);
+  border-bottom: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.inner {
+  margin-inline: auto;
+  display: flex;
+  min-height: 4rem;
+  max-width: 1360px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.25rem 1rem;
+}
+
+.innerLight {
+  border-left: 1px solid rgb(12 13 14 / 0.08);
+  border-right: 1px solid rgb(12 13 14 / 0.08);
+  background-color: #f7f8f6;
+  box-shadow:
+    -10px 0 22px -14px rgb(12 13 14 / 0.03),
+    10px 0 22px -14px rgb(12 13 14 / 0.03);
+}
+
+.innerDark {
+  border-left: 1px solid rgb(255 255 255 / 0.1);
+  border-right: 1px solid rgb(255 255 255 / 0.1);
+  background-color: var(--color-ink);
+  box-shadow:
+    -10px 0 20px -14px rgb(0 0 0 / 0.22),
+    10px 0 20px -14px rgb(0 0 0 / 0.22);
+}
+
+.innerCobalt {
+  border-left: 1px solid rgb(255 255 255 / 0.3);
+  border-right: 1px solid rgb(255 255 255 / 0.3);
+  background-color: var(--color-cobalt);
+  box-shadow:
+    -10px 0 20px -14px rgb(88 12 58 / 0.14),
+    10px 0 20px -14px rgb(88 12 58 / 0.14);
+}
+
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.num {
+  color: var(--color-cobalt);
+}
+
+.cobalt .num {
+  color: #ffffff;
+}
+
+.sep {
+  font-size: 0.75rem;
+  color: var(--color-mute);
+  opacity: 0.45;
+}
+
+.dark .sep,
+.cobalt .sep {
+  color: rgb(255 255 255 / 0.45);
+}
+
+.text {
+  color: var(--color-mute);
+}
+
+.dark .text,
+.cobalt .text {
+  color: rgb(255 255 255 / 0.7);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    min-height: 5rem;
+    padding: 1.75rem 2.5rem;
+  }
+}

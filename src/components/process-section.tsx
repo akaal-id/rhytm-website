@@ -10,7 +10,7 @@ import styles from "./process-section.module.css";
 const steps = [
   {
     num: "01",
-    file: "01-brief-and-site",
+    file: "brief-site",
     badge: "BRIEF",
     title: "Brief & Site",
     description:
@@ -19,7 +19,7 @@ const steps = [
   },
   {
     num: "02",
-    file: "02-spatial-rhythm",
+    file: "spatial-rhythm",
     badge: "CONCEPT",
     title: "Concept & Spatial Rhythm",
     description:
@@ -28,7 +28,7 @@ const steps = [
   },
   {
     num: "03",
-    file: "03-technical-detailing",
+    file: "detailing",
     badge: "DED",
     title: "Technical Detailing",
     description:
@@ -37,7 +37,7 @@ const steps = [
   },
   {
     num: "04",
-    file: "04-site-stewardship",
+    file: "site-care",
     badge: "SITE",
     title: "Site Stewardship",
     description:
@@ -201,7 +201,7 @@ function StageGraphic({ index }: { index: number }) {
           />
           <polygon
             points="196,94 140,122 140,152 196,124"
-            fill="rgba(30,60,255,0.18)"
+            fill="rgba(215,40,146,0.18)"
             stroke="rgba(255,255,255,0.55)"
             strokeWidth="1.2"
           />
@@ -214,11 +214,11 @@ function StageGraphic({ index }: { index: number }) {
             strokeWidth="1.4"
           />
 
-          {/* Solar / daylight ray vectors in cobalt */}
-          <circle cx="228" cy="30" r="5" fill="#1e3cff" />
+          {/* Solar / daylight ray vectors in accent pink */}
+          <circle cx="228" cy="30" r="5" fill="#d72892" />
           <path
             d="M220 35 L168 68 M224 41 L182 88 M212 31 L142 62"
-            stroke="#1e3cff"
+            stroke="#d72892"
             strokeWidth="1.4"
             strokeDasharray="3 3"
           />
@@ -256,9 +256,9 @@ function StageGraphic({ index }: { index: number }) {
             />
             {/* Interior partition & glazing */}
             <path d="M96 102V54h44v48" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" />
-            {/* Cobalt structural junction callout */}
-            <circle cx="180" cy="22" r="10" stroke="#1e3cff" strokeWidth="1.5" fill="rgba(30,60,255,0.18)" />
-            <path d="M180 12v20M170 22h20" stroke="#1e3cff" strokeWidth="1" />
+            {/* Accent structural junction callout */}
+            <circle cx="180" cy="22" r="10" stroke="#d72892" strokeWidth="1.5" fill="rgba(215,40,146,0.18)" />
+            <path d="M180 12v20M170 22h20" stroke="#d72892" strokeWidth="1" />
             {/* Dimension line */}
             <path d="M42 114h138M42 110v8M180 110v8" stroke="rgba(255,255,255,0.35)" strokeWidth="1" />
           </svg>
@@ -323,13 +323,9 @@ export function ProcessSection() {
       <div className={styles.header}>
         <Reveal>
           <h2 className={`display ${styles.headline}`}>
-            <span className={styles.headlineLead}>
-              From first conversation to finished space.{" "}
-            </span>
-            <span className={styles.headlineMuted}>
-              Four measured stages guide your project from site study and
-              spatial rhythm to technical drawings and handover.
-            </span>
+            <em>From first conversation to finished space.</em> Four measured
+            stages guide your project from site study and spatial rhythm to
+            technical drawings and handover.
           </h2>
         </Reveal>
 

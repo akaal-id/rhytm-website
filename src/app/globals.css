@@ -4,14 +4,14 @@
   --color-ground: #f2f3f1;
   --color-ink: #0c0d0e;
   --color-mute: #5b5f62;
-  --color-cobalt: #1e3cff;
+  --color-cobalt: #d72892;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-display: "Google Sans Flex", ui-sans-serif, system-ui, sans-serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
-  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --gutter: clamp(0.625rem, 4vw, 3.5rem);
   --rule: rgb(12 13 14 / 0.08);
   /* jarak antar garis paranada */
   --gap: clamp(18px, 2.6vw, 34px);
@@ -51,6 +51,16 @@ body {
   font-weight: 500;
   letter-spacing: -0.028em;
   line-height: 1.08;
+}
+
+.display em {
+  font-style: normal;
+  color: var(--color-ink);
+}
+
+.on-photo .display em,
+.on-cobalt .display em {
+  color: #ffffff;
 }
 
 .tnum {

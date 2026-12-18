@@ -1,18 +1,19 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { contact, studio } from "@/lib/mock-data";
 import styles from "./site-footer.module.css";
 
 const studioLinks = [
-  { href: "/karya", label: "Selected Works" },
-  { href: "/tentang", label: "About the Studio" },
+  { href: "/tentang", label: "About" },
+  { href: "/karya", label: "Work" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/kontak", label: "Contact" },
-  { href: "/kontak", label: "Request a Proposal" },
 ];
 
 const disciplineLinks = [
-  { href: "/karya?kategori=Rumah", label: "Residential" },
-  { href: "/karya?kategori=Komersial", label: "Commercial" },
+  { href: "/karya?kategori=Residential", label: "Residential" },
+  { href: "/karya?kategori=Commercial", label: "Commercial" },
   { href: "/karya?kategori=Interior", label: "Interior" },
 ];
 
@@ -24,7 +25,14 @@ export function SiteFooter() {
           <Reveal className={styles.brandCol}>
             <div>
               <Link href="/" className={`display ${styles.brandName}`}>
-                {studio.name}
+                <Image
+                  src="/logo-white.png"
+                  alt=""
+                  width={40}
+                  height={40}
+                  className={styles.brandLogo}
+                />
+                <span>{studio.name}</span>
               </Link>
               <p className={styles.manifesto}>
                 An architecture and interior practice crafting quiet spaces

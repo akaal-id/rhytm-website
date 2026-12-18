@@ -1,15 +1,18 @@
-.pageMain {
-  padding: 4rem var(--gutter) 7rem;
+.headerBlock {
+  padding: 2.75rem 1rem;
 }
 
 .grid {
-  margin-top: 4rem;
   display: grid;
-  gap: 4rem;
+}
+
+.formCol {
+  padding: 2.75rem 1rem 3rem;
 }
 
 .formHeading {
   font-size: 1.875rem;
+  color: rgb(12 13 14 / 0.8);
 }
 
 .formLead {
@@ -19,12 +22,17 @@
   color: var(--color-mute);
 }
 
+.asideCol {
+  border-top: 1px solid rgb(12 13 14 / 0.08);
+  padding: 2.75rem 1rem 3rem;
+}
+
 .infoList {
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid rgb(12 13 14 / 0.08);
 }
 
 .infoRow {
-  border-bottom: 1px solid rgb(12 13 14 / 0.15);
+  border-bottom: 1px solid rgb(12 13 14 / 0.08);
   padding-block: 1.25rem;
 }
 
@@ -46,17 +54,17 @@
 }
 
 @media (min-width: 768px) {
-  .pageMain {
-    padding-top: 6rem;
+  .headerBlock {
+    padding: 5rem 2.5rem;
   }
 
   .grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 2.5rem;
   }
 
   .formCol {
     grid-column: span 7 / span 7;
+    padding: 4.5rem 2.5rem 6rem;
   }
 
   .formHeading {
@@ -64,6 +72,9 @@
   }
 
   .asideCol {
-    grid-column: 9 / span 4;
+    grid-column: span 5 / span 5;
+    border-top: 0;
+    border-left: 1px solid rgb(12 13 14 / 0.08);
+    padding: 4.5rem 2.5rem 6rem;
   }
 }

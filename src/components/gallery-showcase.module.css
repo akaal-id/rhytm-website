@@ -68,7 +68,7 @@
   max-width: 1360px;
   align-items: center;
   justify-content: space-between;
-  padding-inline: 1.5rem;
+  padding-inline: 1rem;
 }
 
 .heading {
@@ -84,13 +84,13 @@
 
 .bottomBar {
   position: relative;
-  padding: 0 var(--gutter) 2.25rem;
+  padding: 0 var(--gutter) 1.75rem;
 }
 
 .bottomInner {
   margin-inline: auto;
   max-width: 1360px;
-  padding-inline: 1.5rem;
+  padding-inline: 1rem;
 }
 
 .bottomRow {

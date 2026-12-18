@@ -1,10 +1,11 @@
 .headerWrap {
-  padding: 3rem var(--gutter) 0;
+  padding: 1.75rem 1rem 2rem;
 }
 
 .backLink {
   display: inline-block;
   padding-block: 0.5rem;
+  color: var(--color-mute);
   transition: color 0.2s ease;
 }
 
@@ -13,32 +14,33 @@
 }
 
 .titleWrap {
-  margin-top: 2.5rem;
+  margin-top: 1.5rem;
 }
 
 .coverMedia {
   position: relative;
-  margin: 2.5rem var(--gutter) 0;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  border-top: 1px solid rgb(12 13 14 / 0.08);
   background-color: rgb(12 13 14 / 0.1);
+}
+
+.coverReveal {
+  position: relative;
+  width: 100%;
+  height: 100%;
 }
 
 .coverImage {
   object-fit: cover;
 }
 
-.storySection {
-  padding: 4rem var(--gutter);
-}
-
 .factsGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem 2rem;
-  border-top: 1px solid var(--color-ink);
-  border-bottom: 1px solid var(--color-ink);
-  padding-block: 1.5rem;
+  gap: 1.25rem 1rem;
+  border-bottom: 1px solid rgb(12 13 14 / 0.08);
+  padding: 1.5rem 1rem;
 }
 
 .factLabel {
@@ -50,10 +52,13 @@
   font-size: 1.125rem;
 }
 
+.storySection {
+  padding: 3rem 1rem 3.5rem;
+}
+
 .storyGrid {
-  margin-top: 4rem;
   display: grid;
-  gap: 3rem;
+  gap: 2rem;
 }
 
 .storyColTitle {
@@ -63,20 +68,20 @@
 .storyColBody {
   margin-top: 1rem;
   max-width: 65ch;
+  color: var(--color-mute);
   text-wrap: pretty;
 }
 
 .gallerySection {
-  padding: 0 var(--gutter) 6rem;
+  padding: 2.25rem 1rem 2.75rem;
 }
 
 .pager {
   display: grid;
-  border-top: 1px solid var(--color-ink);
 }
 
 .pagerLink {
-  padding: 2.5rem var(--gutter);
+  padding: 1.75rem 1rem;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
@@ -88,7 +93,7 @@
 }
 
 .pagerPrev {
-  border-bottom: 1px solid var(--color-ink);
+  border-bottom: 1px solid rgb(12 13 14 / 0.08);
 }
 
 .pagerDir {
@@ -107,19 +112,19 @@
 
 @media (min-width: 768px) {
   .headerWrap {
-    padding-top: 4rem;
-  }
-
-  .storySection {
-    padding-block: 6rem;
+    padding: 3.5rem 2.5rem 3.5rem;
   }
 
   .factsGrid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 2.5rem;
+  }
+
+  .storySection {
+    padding: 5rem 2.5rem 6rem;
   }
 
   .storyGrid {
-    margin-top: 6rem;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 2.5rem;
   }
@@ -139,11 +144,15 @@
   }
 
   .gallerySection {
-    padding-bottom: 8rem;
+    padding: 5rem 2.5rem 6rem;
   }
 
   .pager {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pagerLink {
+    padding: 3rem 2.5rem;
   }
 
   .pagerPrev {
@@ -151,7 +160,7 @@
   }
 
   .pagerNext {
-    border-left: 1px solid var(--color-ink);
+    border-left: 1px solid rgb(12 13 14 / 0.08);
     text-align: right;
   }
 

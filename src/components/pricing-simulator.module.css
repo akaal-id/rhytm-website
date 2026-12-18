@@ -1,0 +1,453 @@
+.readoutGrid {
+  display: grid;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.readoutCell {
+  padding: 2rem 1rem;
+}
+
+.readoutCell + .readoutCell {
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.readoutLabel {
+  display: block;
+  color: rgb(255 255 255 / 0.45);
+}
+
+.readoutLabelAccent {
+  display: block;
+  color: var(--color-cobalt);
+}
+
+.areaInputRow {
+  margin-top: 0.75rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.areaInput {
+  width: 6.25rem;
+  border: 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.3);
+  background: transparent;
+  padding-bottom: 0.15rem;
+  font-size: 2.75rem;
+  line-height: 1;
+  color: #ffffff;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.areaInput::-webkit-inner-spin-button,
+.areaInput::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.areaInput:focus {
+  border-bottom-color: var(--color-cobalt);
+  outline: none;
+}
+
+.areaUnit {
+  font-size: 1.25rem;
+  color: rgb(255 255 255 / 0.45);
+}
+
+.rateValue {
+  margin-top: 0.75rem;
+  font-size: 1.625rem;
+  line-height: 1.1;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.rateUnit {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: rgb(255 255 255 / 0.45);
+}
+
+.totalValue {
+  margin-top: 0.75rem;
+  font-size: 2.25rem;
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+/* Precision Architectural Ruler Scrubber */
+.rulerSection {
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  padding: 2.25rem 1rem 2.75rem;
+}
+
+.rulerTrackWrap {
+  position: relative;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.rulerTicks {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 1rem;
+  transform: translateY(-50%);
+  border-bottom: 1px solid rgb(255 255 255 / 0.16);
+}
+
+.tick {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 5px;
+  background-color: rgb(255 255 255 / 0.18);
+  transform: translateX(-50%);
+}
+
+.tickMajor {
+  height: 12px;
+  background-color: rgb(255 255 255 / 0.45);
+}
+
+.rulerFill {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  top: calc(50% + 7px);
+  height: 2px;
+  background-color: var(--color-cobalt);
+}
+
+.playhead {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  height: 2rem;
+  width: 2px;
+  background-color: var(--color-cobalt);
+  transform: translate(-50%, -50%);
+}
+
+.playheadCap {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-cobalt);
+  transform: translateX(-50%);
+}
+
+.rulerInput {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  width: 100%;
+  height: 2.5rem;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.rulerMarkers {
+  position: relative;
+  margin-top: 0.5rem;
+  height: 1.5rem;
+}
+
+.markerBtn {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  color: rgb(255 255 255 / 0.45);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.markerBtn:hover,
+.markerBtnActive {
+  color: #ffffff;
+}
+
+.markerBtnEnd {
+  transform: translateX(-100%);
+}
+
+.markerUnit {
+  display: none;
+}
+
+/* Minimal 5-Column Tier Strip */
+.tierMatrix {
+  display: grid;
+}
+
+.tierCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 1.25rem 1rem;
+  opacity: 0.38;
+  transition: opacity 0.25s ease;
+}
+
+.tierCol + .tierCol {
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.tierColActive {
+  opacity: 1;
+}
+
+.tierTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tierRange {
+  font-size: 0.75rem;
+  color: rgb(255 255 255 / 0.55);
+}
+
+.tierRate {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.tierBarTrack {
+  height: 2px;
+  width: 100%;
+  background-color: rgb(255 255 255 / 0.1);
+}
+
+.tierBarFill {
+  height: 100%;
+  background-color: var(--color-cobalt);
+  transition: width 0.25s var(--ease-out-expo);
+}
+
+.tierSubtotal {
+  font-size: 0.8125rem;
+  color: rgb(255 255 255 / 0.85);
+}
+
+/* Light Payment Schedule Section */
+.scheduleHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2.5rem 1rem;
+}
+
+.scheduleHeading {
+  font-size: 1.875rem;
+  color: rgb(12 13 14 / 0.8);
+}
+
+.scheduleTabs {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.scheduleTab {
+  border-bottom: 2px solid transparent;
+  padding-block: 0.5rem;
+  color: var(--color-mute);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.scheduleTab:hover {
+  color: var(--color-ink);
+}
+
+.scheduleTabActive,
+.scheduleTabActive:hover {
+  border-bottom-color: var(--color-cobalt);
+  color: var(--color-ink);
+}
+
+.milestoneGrid {
+  display: grid;
+  border-top: 1px solid rgb(12 13 14 / 0.08);
+}
+
+.milestoneCell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.75rem 1rem;
+}
+
+.milestoneCell + .milestoneCell {
+  border-top: 1px solid rgb(12 13 14 / 0.08);
+}
+
+.milestoneTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.milestoneNum {
+  color: var(--color-cobalt);
+}
+
+.milestonePct {
+  color: var(--color-mute);
+}
+
+.milestoneTitle {
+  font-size: 1.125rem;
+  color: var(--color-mute);
+}
+
+.milestoneAmount {
+  margin-top: 0.375rem;
+  font-size: 1.625rem;
+  color: var(--color-ink);
+}
+
+.closingBar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  border-top: 1px solid rgb(12 13 14 / 0.08);
+  padding: 1.75rem 1rem;
+}
+
+.closingNote {
+  font-size: 0.8125rem;
+  color: var(--color-mute);
+}
+
+.whatsappLink {
+  align-self: flex-start;
+  border-bottom: 1px solid rgb(12 13 14 / 0.3);
+  padding-bottom: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.whatsappLink:hover {
+  border-color: var(--color-cobalt);
+  color: var(--color-cobalt);
+}
+
+@media (min-width: 768px) {
+  .readoutGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .readoutCell {
+    padding: 3rem 2.5rem;
+  }
+
+  .readoutCell + .readoutCell {
+    border-top: 0;
+    border-left: 1px solid rgb(255 255 255 / 0.1);
+  }
+
+  .areaInput {
+    width: 7.5rem;
+    font-size: 3.5rem;
+  }
+
+  .rateValue {
+    font-size: 2rem;
+  }
+
+  .totalValue {
+    font-size: 2.75rem;
+  }
+
+  .rulerSection {
+    padding: 2.75rem 2.5rem 3.25rem;
+  }
+
+  .markerUnit {
+    display: inline;
+  }
+
+  .tierCol {
+    padding: 1.75rem 2.5rem;
+  }
+
+  .scheduleHeader {
+    flex-direction: row;
+    align-items: flex-end;
+    padding: 3.25rem 2.5rem;
+  }
+
+  .scheduleHeading {
+    font-size: 2.25rem;
+  }
+
+  .cols2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cols3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cols4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .milestoneCell {
+    padding: 2.5rem;
+  }
+
+  .milestoneCell + .milestoneCell {
+    border-top: 0;
+    border-left: 1px solid rgb(12 13 14 / 0.08);
+  }
+
+  .closingBar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 2.5rem;
+  }
+
+  .whatsappLink {
+    align-self: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tierMatrix {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .tierCol {
+    padding: 1.75rem;
+  }
+
+  .tierCol + .tierCol {
+    border-top: 0;
+    border-left: 1px solid rgb(255 255 255 / 0.1);
+  }
+
+  .tierTop {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}

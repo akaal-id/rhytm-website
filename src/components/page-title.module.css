@@ -1,10 +1,8 @@
 .title {
-  position: absolute;
-  left: -0.05em;
-  bottom: calc(var(--gap) - 0.14em);
-  font-size: min(calc(var(--gap) * 2.75), 8.2vw);
+  font-size: clamp(2.125rem, 6.5vw, 4.5rem);
   font-weight: 500;
   letter-spacing: -0.03em;
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.04;
+  color: rgb(12 13 14 / 0.8);
+  text-wrap: balance;
 }

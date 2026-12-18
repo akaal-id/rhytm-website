@@ -1,17 +1,21 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { studio } from "@/lib/mock-data";
+import { contact, studio } from "@/lib/mock-data";
 import styles from "./site-header.module.css";
 
 const links = [
-  { href: "/karya", label: "Works" },
   { href: "/tentang", label: "About" },
+  { href: "/karya", label: "Work" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/kontak", label: "Contact" },
 ];
+
+const whatsappHref = `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`;
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -103,7 +107,15 @@ export function SiteHeader() {
               className={`display ${styles.brandLink}`}
               aria-label={`${studio.name}, home`}
             >
-              {studio.name}
+              <Image
+                src="/logo.png"
+                alt=""
+                width={28}
+                height={28}
+                priority
+                className={styles.brandLogo}
+              />
+              <span>{studio.name}</span>
             </Link>
           </div>
 
@@ -137,15 +149,17 @@ export function SiteHeader() {
           </nav>
 
           <div className={styles.rightCol}>
-            <Link
-              href="/kontak"
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
               className={`${styles.ctaBtn} ${
                 isTransparent ? styles.ctaBtnTransparent : styles.ctaBtnSolid
               }`}
             >
               <span>Get in Touch</span>
               <span aria-hidden>→</span>
-            </Link>
+            </a>
 
             <button
               type="button"
@@ -185,9 +199,14 @@ export function SiteHeader() {
                     </li>
                   ))}
                   <li className={styles.mobileCtaItem}>
-                    <Link href="/kontak" className={styles.mobileCtaBtn}>
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.mobileCtaBtn}
+                    >
                       Get in Touch →
-                    </Link>
+                    </a>
                   </li>
                 </ul>
               </nav>

@@ -248,6 +248,8 @@ export function Pavilion3D({ className = "" }: { className?: string }) {
       }
     };
 
+    draw(0);
+
     const io = new IntersectionObserver(
       ([entry]) => {
         inView = entry.isIntersecting;

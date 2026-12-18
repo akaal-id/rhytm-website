@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Pavilion3D } from "@/components/pavilion-3d";
+import { Reveal } from "@/components/reveal";
 import styles from "./cta-band.module.css";
 
 export function CtaBand({
@@ -14,23 +15,25 @@ export function CtaBand({
       <div className={styles.inner}>
         <div className={styles.grid}>
           <div className={styles.copyCol}>
-            <div>
+            <Reveal>
               <h2 className={`display ${styles.heading}`}>{heading}</h2>
               <p className={styles.subtext}>
                 Share your site location, approximate floor area, or spatial
                 goals and we will follow up with next steps.
               </p>
-            </div>
+            </Reveal>
 
-            <div className={styles.ctaWrap}>
+            <Reveal delay={0.08} className={styles.ctaWrap}>
               <Link href={href} className={styles.ctaBtn}>
                 <span>Request a Proposal</span>
                 <span aria-hidden>→</span>
               </Link>
-            </div>
+            </Reveal>
           </div>
 
-          <Pavilion3D className={styles.pavilion} />
+          <Reveal delay={0.12} y={16} className={styles.pavilion}>
+            <Pavilion3D className={styles.pavilion} />
+          </Reveal>
         </div>
       </div>
     </section>
