@@ -8,7 +8,7 @@
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.015em;
-  color: rgb(12 13 14 / 0.8);
+  color: rgb(15 15 18 / 0.8);
   text-transform: none;
   text-wrap: balance;
 }
@@ -17,8 +17,8 @@
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-top: 1px solid rgb(12 13 14 / 0.08);
-  background-color: rgb(12 13 14 / 0.1);
+  border-top: 1px solid rgb(15 15 18 / 0.08);
+  background-color: rgb(15 15 18 / 0.1);
 }
 
 .heroImageReveal {
@@ -37,18 +37,18 @@
 
 .sectionHeading {
   font-size: 1.625rem;
-  color: rgb(12 13 14 / 0.8);
+  color: rgb(15 15 18 / 0.8);
 }
 
 .philosophyList {
   margin-top: 1.75rem;
-  border-top: 1px solid rgb(12 13 14 / 0.08);
+  border-top: 1px solid rgb(15 15 18 / 0.08);
 }
 
 .philosophyRow {
   display: grid;
   gap: 0.625rem;
-  border-bottom: 1px solid rgb(12 13 14 / 0.08);
+  border-bottom: 1px solid rgb(15 15 18 / 0.08);
   padding-block: 1.5rem;
 }
 
@@ -73,11 +73,11 @@
 
 .teamList {
   margin-top: 1.75rem;
-  border-top: 1px solid rgb(12 13 14 / 0.08);
+  border-top: 1px solid rgb(15 15 18 / 0.08);
 }
 
 .teamItem {
-  border-bottom: 1px solid rgb(12 13 14 / 0.08);
+  border-bottom: 1px solid rgb(15 15 18 / 0.08);
 }
 
 .teamRow {

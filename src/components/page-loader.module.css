@@ -6,11 +6,22 @@
   align-items: center;
   justify-content: center;
   background-color: var(--color-ink);
-  transition: opacity 0.5s ease-out;
+  transition: opacity 0.7s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .loaderVisible {
   opacity: 1;
+}
+
+/* Link click: ease the black in over the old page instead of cutting to it */
+.loaderEnter {
+  animation: loader-in 0.4s ease-out both;
+}
+
+@keyframes loader-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .loaderHidden {
@@ -20,18 +31,11 @@
 
 .illustration {
   width: 16rem;
-  height: 16rem;
-}
-
-.pavilion {
-  width: 100%;
-  height: 100%;
   pointer-events: none;
 }
 
 @media (min-width: 768px) {
   .illustration {
     width: 20rem;
-    height: 20rem;
   }
 }

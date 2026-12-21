@@ -259,7 +259,7 @@ function ConceptGraphic() {
             <path
               d="M1 1 L1 13 L4.5 9.8 L7 15 L9 14 L6.6 9 L11 9 Z"
               fill="#fff"
-              stroke="#0c0d0e"
+              stroke="#0f0f12"
               strokeWidth="0.8"
             />
           </svg>

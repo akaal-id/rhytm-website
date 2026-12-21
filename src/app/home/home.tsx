@@ -14,9 +14,6 @@ import styles from "./home.module.css";
 const ProcessSection = dynamic(() =>
   import("@/components/process-section").then((m) => m.ProcessSection),
 );
-const GalleryShowcase = dynamic(() =>
-  import("@/components/gallery-showcase").then((m) => m.GalleryShowcase),
-);
 const FaqCtaSection = dynamic(() =>
   import("@/components/faq-cta-section").then((m) => m.FaqCtaSection),
 );
@@ -133,8 +130,6 @@ export function Home() {
       <SectionEyebrow num="02" label="Process" variant="dark" />
 
       <ProcessSection />
-
-      <GalleryShowcase projects={projects} />
 
       <SectionEyebrow num="03" label="Questions" variant="dark" />
 

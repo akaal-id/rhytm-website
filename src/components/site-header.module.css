@@ -29,10 +29,10 @@
 }
 
 .solid {
-  border-color: rgb(12 13 14 / 0.08);
+  border-color: rgb(15 15 18 / 0.08);
   background-color: #ffffff;
   color: var(--color-ink);
-  box-shadow: 0 2px 12px -6px rgb(12 13 14 / 0.035);
+  box-shadow: 0 2px 12px -6px rgb(15 15 18 / 0.035);
 }
 
 .menuOpenHeader {
@@ -59,8 +59,8 @@
 }
 
 .innerDarkBorder {
-  border-left: 1px solid rgb(12 13 14 / 0.08);
-  border-right: 1px solid rgb(12 13 14 / 0.08);
+  border-left: 1px solid rgb(15 15 18 / 0.08);
+  border-right: 1px solid rgb(15 15 18 / 0.08);
 }
 
 .brandCol {

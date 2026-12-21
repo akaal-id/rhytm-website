@@ -2,7 +2,7 @@
 
 @theme inline {
   --color-ground: #f2f3f1;
-  --color-ink: #0c0d0e;
+  --color-ink: #0f0f12;
   --color-mute: #5b5f62;
   --color-cobalt: #d72892;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -12,7 +12,7 @@
 
 :root {
   --gutter: clamp(0.625rem, 4vw, 3.5rem);
-  --rule: rgb(12 13 14 / 0.08);
+  --rule: rgb(15 15 18 / 0.08);
   /* jarak antar garis paranada */
   --gap: clamp(18px, 2.6vw, 34px);
 }
@@ -79,7 +79,7 @@ body {
 .staff {
   position: relative;
   height: calc(var(--gap) * 3 + 1px);
-  --line: rgb(12 13 14 / 0.14);
+  --line: rgb(15 15 18 / 0.14);
 }
 .staff-light {
   --line: rgb(255 255 255 / 0.5);

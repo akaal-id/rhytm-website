@@ -46,7 +46,7 @@
   max-width: 1360px;
   margin-inline: auto;
   border-left: 1px solid rgb(255 255 255 / 0.28);
-  border-right: 1px solid rgb(12 13 14 / 0.1);
+  border-right: 1px solid rgb(15 15 18 / 0.1);
 }
 
 .grid {
@@ -85,8 +85,10 @@
 
 .model {
   align-self: flex-start;
-  width: clamp(9rem, 22vw, 15rem);
-  aspect-ratio: 1;
+  width: clamp(10rem, 20vw, 15rem);
+  /* The canvas pads the mark to fit its guides and spin; pull it left so the
+     mark's left edge sits on the copy's left line (optical alignment) */
+  translate: -24% 0;
   opacity: 0;
   transform: scale(0.92);
   transition:
@@ -169,7 +171,7 @@
   grid-template-columns: 2.5rem 1fr;
   column-gap: 1rem;
   padding-block: 1.75rem;
-  border-top: 1px solid rgb(12 13 14 / 0.08);
+  border-top: 1px solid rgb(15 15 18 / 0.08);
   opacity: 0;
   transform: translateY(1.25rem);
   transition:
@@ -178,7 +180,7 @@
 }
 
 .metric:last-child {
-  border-bottom: 1px solid rgb(12 13 14 / 0.08);
+  border-bottom: 1px solid rgb(15 15 18 / 0.08);
 }
 
 .right.in .metric {

@@ -4,7 +4,7 @@
   height: 1000svh;
   background-color: var(--color-ground);
   /* Divider into Disciplines once the pinned About scrolls away */
-  border-bottom: 1px solid rgb(12 13 14 / 0.08);
+  border-bottom: 1px solid rgb(15 15 18 / 0.08);
 }
 
 .sticky {
@@ -56,7 +56,7 @@
   width: 1px;
   height: 3rem;
   overflow: hidden;
-  background-color: rgb(12 13 14 / 0.15);
+  background-color: rgb(15 15 18 / 0.15);
 }
 
 .cue::after {
@@ -88,7 +88,7 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   translate: -50% -50%;
-  background-color: rgb(12 13 14 / 0.1);
+  background-color: rgb(15 15 18 / 0.1);
 }
 
 .plateInner {

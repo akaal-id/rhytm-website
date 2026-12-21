@@ -12,7 +12,7 @@
 
 .formHeading {
   font-size: 1.875rem;
-  color: rgb(12 13 14 / 0.8);
+  color: rgb(15 15 18 / 0.8);
 }
 
 .formLead {
@@ -23,16 +23,16 @@
 }
 
 .asideCol {
-  border-top: 1px solid rgb(12 13 14 / 0.08);
+  border-top: 1px solid rgb(15 15 18 / 0.08);
   padding: 2.75rem 1rem 3rem;
 }
 
 .infoList {
-  border-top: 1px solid rgb(12 13 14 / 0.08);
+  border-top: 1px solid rgb(15 15 18 / 0.08);
 }
 
 .infoRow {
-  border-bottom: 1px solid rgb(12 13 14 / 0.08);
+  border-bottom: 1px solid rgb(15 15 18 / 0.08);
   padding-block: 1.25rem;
 }
 
@@ -74,7 +74,7 @@
   .asideCol {
     grid-column: span 5 / span 5;
     border-top: 0;
-    border-left: 1px solid rgb(12 13 14 / 0.08);
+    border-left: 1px solid rgb(15 15 18 / 0.08);
     padding: 4.5rem 2.5rem 6rem;
   }
 }

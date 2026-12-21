@@ -2,7 +2,7 @@
 
 import { motion, type MotionValue } from "framer-motion";
 import Link from "next/link";
-import { Pavilion3D } from "@/components/pavilion-3d";
+import { LogoMotion } from "@/components/logo-motion";
 import styles from "./about-stage.module.css";
 
 export type Principle = { title: string; text: string };
@@ -39,9 +39,9 @@ export function AboutStage({
           }`}
           inert={!contentIn}
         >
-          {/* Same reshaping 3D as the intro, parked in the panel's top corner */}
+          {/* Animated logo mark, parked in the panel's top corner */}
           <div className={styles.model}>
-            <Pavilion3D />
+            <LogoMotion />
           </div>
 
           <div className={styles.copy}>

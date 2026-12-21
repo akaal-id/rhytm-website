@@ -21,8 +21,8 @@
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-top: 1px solid rgb(12 13 14 / 0.08);
-  background-color: rgb(12 13 14 / 0.1);
+  border-top: 1px solid rgb(15 15 18 / 0.08);
+  background-color: rgb(15 15 18 / 0.1);
 }
 
 .coverReveal {
@@ -39,7 +39,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem 1rem;
-  border-bottom: 1px solid rgb(12 13 14 / 0.08);
+  border-bottom: 1px solid rgb(15 15 18 / 0.08);
   padding: 1.5rem 1rem;
 }
 
@@ -93,7 +93,7 @@
 }
 
 .pagerPrev {
-  border-bottom: 1px solid rgb(12 13 14 / 0.08);
+  border-bottom: 1px solid rgb(15 15 18 / 0.08);
 }
 
 .pagerDir {
@@ -160,7 +160,7 @@
   }
 
   .pagerNext {
-    border-left: 1px solid rgb(12 13 14 / 0.08);
+    border-left: 1px solid rgb(15 15 18 / 0.08);
     text-align: right;
   }
 

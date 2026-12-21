@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1rem;
-  border-bottom: 1px solid rgb(12 13 14 / 0.08);
+  border-bottom: 1px solid rgb(15 15 18 / 0.08);
   padding: 0.75rem 1rem;
 }
 
@@ -51,7 +51,7 @@
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background-color: rgb(12 13 14 / 0.1);
+  background-color: rgb(15 15 18 / 0.1);
 }
 
 .image {
