@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { Reveal } from "@/components/reveal";
 import { SectionFrame } from "@/components/section-frame";
 import styles from "./disciplines-section.module.css";
+import { Chevron } from "@/components/chevron";
 
 export type DisciplineRowData = {
   title: string;
@@ -126,7 +127,7 @@ export function DisciplinesSection({ rows }: { rows: DisciplineRowData[] }) {
                 </span>
                 <h3 className={`display ${styles.rowName}`}>{row.title}</h3>
                 <span aria-hidden className={styles.rowArrow}>
-                  →
+                  <Chevron />
                 </span>
               </div>
               <p className={styles.rowDesc}>

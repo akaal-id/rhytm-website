@@ -10,6 +10,7 @@ import {
 } from "@/components/process-illustrations";
 import { SectionFrame } from "@/components/section-frame";
 import styles from "./process-section.module.css";
+import { Chevron } from "@/components/chevron";
 
 const steps = [
   {
@@ -91,7 +92,7 @@ export function ProcessSection() {
 
         <Reveal delay={0.08}>
           <Link href="/kontak" className={styles.ctaLink}>
-            Start a discussion →
+            Start a discussion <Chevron />
           </Link>
         </Reveal>
       </div>
@@ -142,7 +143,7 @@ export function ProcessSection() {
         >
           <PeekSilhouette index={prevIdx} />
           <span className={`tnum ${styles.peekLabel}`}>
-            ← {steps[prevIdx].num} · {steps[prevIdx].title}
+            <Chevron dir="l" /> {steps[prevIdx].num} · {steps[prevIdx].title}
           </span>
         </button>
 
@@ -188,7 +189,7 @@ export function ProcessSection() {
         >
           <PeekSilhouette index={nextIdx} />
           <span className={`tnum ${styles.peekLabel}`}>
-            {steps[nextIdx].num} · {steps[nextIdx].title} →
+            {steps[nextIdx].num} · {steps[nextIdx].title} <Chevron />
           </span>
         </button>
       </div>

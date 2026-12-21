@@ -1,5 +1,4 @@
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import {
   DisciplinesSection,
   type DisciplineRowData,
@@ -20,16 +19,22 @@ const FaqCtaSection = dynamic(() =>
 
 const principles = [
   {
-    title: "Light comes first",
-    text: "Every design begins with solar orientation, natural airflow, and shadow rather than outward form.",
+    title: "Space for every purpose",
+    text: "We study how you live and work first, then shape each room around it, so every square metre has a clear role.",
+    lead: "A plan is a portrait of how you live.",
+    body: "Before a single line is drawn, we map your days: where mornings start, where guests gather, what needs storing, and where quiet belongs. Each room is then given a clear purpose and sized to it, so circulation stays short, corners stay useful, and the home works as hard as the people in it.",
   },
   {
     title: "Honest materials",
     text: "Timber, concrete, stone, and glass are left expressive and allowed to weather gracefully over time.",
+    lead: "Every material is allowed to be exactly what it is.",
+    body: "Timber keeps its grain, concrete keeps its imprint, stone keeps its weight, and glass keeps its clarity. We choose each one for how it performs in a tropical climate and how it ages, so surfaces gather character over the years instead of needing to be hidden, repainted, or replaced.",
   },
   {
-    title: "Rooms that breathe",
-    text: "Openings, ceiling height, and quiet pauses make spaces feel generous without excess footprint.",
+    title: "Efficient & useful",
+    text: "Knowing exactly what a space needs lets us design with intent, placing every material and cost where it truly matters.",
+    lead: "Efficiency is understanding, not reduction.",
+    body: "Because we know precisely what a space must do, every element earns its place. Structure, storage, light, and services are resolved together, so nothing is added for show and nothing is missing. The result feels calm and generous, and the budget goes into what you will actually live with.",
   },
 ];
 
@@ -98,9 +103,6 @@ export function Home() {
                     believe enduring buildings feel calm, age gracefully, and
                     stay close to the lives within them.
                   </p>
-                  <Link href="/tentang" className={styles.introLink}>
-                    About the studio →
-                  </Link>
                 </Reveal>
               </div>
 

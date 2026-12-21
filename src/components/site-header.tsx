@@ -7,9 +7,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { contact, studio } from "@/lib/mock-data";
 import styles from "./site-header.module.css";
+import { Chevron } from "@/components/chevron";
 
 const links = [
-  { href: "/tentang", label: "About" },
   { href: "/karya", label: "Work" },
   { href: "/pricing", label: "Pricing" },
   { href: "/kontak", label: "Contact" },
@@ -163,7 +163,7 @@ export function SiteHeader() {
               }`}
             >
               <span>Get in Touch</span>
-              <span aria-hidden>→</span>
+              <Chevron />
             </a>
 
             <button
@@ -210,7 +210,7 @@ export function SiteHeader() {
                       rel="noopener noreferrer"
                       className={styles.mobileCtaBtn}
                     >
-                      Get in Touch →
+                      Get in Touch <Chevron />
                     </a>
                   </li>
                 </ul>

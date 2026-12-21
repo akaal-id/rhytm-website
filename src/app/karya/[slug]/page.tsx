@@ -11,6 +11,7 @@ import { SectionEyebrow } from "@/components/section-eyebrow";
 import { SectionFrame } from "@/components/section-frame";
 import { getNeighbours, getProject, projects, takt } from "@/lib/mock-data";
 import styles from "./project-detail.module.css";
+import { Chevron } from "@/components/chevron";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -54,7 +55,7 @@ export default async function ProjectDetailPage({ params }: Params) {
         <div className={styles.headerWrap}>
           <Reveal>
             <Link href="/karya" className={`label ${styles.backLink}`}>
-              ← All work
+              <Chevron dir="l" /> All work
             </Link>
           </Reveal>
           <div className={styles.titleWrap}>

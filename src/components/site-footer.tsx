@@ -3,9 +3,9 @@ import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { contact, studio } from "@/lib/mock-data";
 import styles from "./site-footer.module.css";
+import { Chevron } from "@/components/chevron";
 
 const studioLinks = [
-  { href: "/tentang", label: "About" },
   { href: "/karya", label: "Work" },
   { href: "/pricing", label: "Pricing" },
   { href: "/kontak", label: "Contact" },
@@ -45,7 +45,7 @@ export function SiteFooter() {
               <Link href="/kontak" className={styles.ctaLink}>
                 <span>Start a project conversation</span>
                 <span aria-hidden className={styles.ctaArrow}>
-                  →
+                  <Chevron />
                 </span>
               </Link>
             </div>
@@ -109,7 +109,7 @@ export function SiteFooter() {
           <div className={styles.colophonRight}>
             <span>Bandung, Indonesia</span>
             <a href="#isi" className={styles.topLink}>
-              Back to top ↑
+              Back to top <Chevron dir="u" />
             </a>
           </div>
         </div>

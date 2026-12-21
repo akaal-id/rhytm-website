@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Pavilion3D } from "@/components/pavilion-3d";
 import { Reveal } from "@/components/reveal";
 import styles from "./cta-band.module.css";
+import { Chevron } from "@/components/chevron";
 
 export function CtaBand({
   href = "/kontak",
@@ -26,7 +27,7 @@ export function CtaBand({
             <Reveal delay={0.08} className={styles.ctaWrap}>
               <Link href={href} className={styles.ctaBtn}>
                 <span>Request a Proposal</span>
-                <span aria-hidden>→</span>
+                <Chevron />
               </Link>
             </Reveal>
           </div>

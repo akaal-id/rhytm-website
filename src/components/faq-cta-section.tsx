@@ -5,6 +5,7 @@ import { Pavilion3D } from "@/components/pavilion-3d";
 import { Reveal } from "@/components/reveal";
 import { SectionFrame } from "@/components/section-frame";
 import styles from "./faq-cta-section.module.css";
+import { Chevron } from "@/components/chevron";
 
 const faqs = [
   {
@@ -100,7 +101,7 @@ export function FaqCtaSection() {
                   />
                   <button type="submit" className={styles.submitBtn}>
                     <span>Send</span>
-                    <span aria-hidden>→</span>
+                    <Chevron />
                   </button>
                 </form>
               )}

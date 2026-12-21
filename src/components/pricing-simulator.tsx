@@ -7,6 +7,7 @@ import { SectionEyebrow } from "@/components/section-eyebrow";
 import { SectionFrame } from "@/components/section-frame";
 import { contact } from "@/lib/mock-data";
 import styles from "./pricing-simulator.module.css";
+import { Chevron } from "@/components/chevron";
 
 export type Tier = {
   id: string;
@@ -351,7 +352,7 @@ export function PricingSimulator() {
             rel="noopener noreferrer"
             className={styles.whatsappLink}
           >
-            Discuss this estimate on WhatsApp →
+            Discuss this estimate on WhatsApp <Chevron />
           </a>
         </div>
       </SectionFrame>
