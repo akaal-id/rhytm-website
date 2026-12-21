@@ -5,6 +5,7 @@ import {
 } from "@/components/disciplines-section";
 import { IntroSequence } from "@/components/intro-sequence";
 import { Reveal } from "@/components/reveal";
+import { SectionCarousel } from "@/components/section-carousel";
 import { SectionEyebrow } from "@/components/section-eyebrow";
 import { SectionFrame } from "@/components/section-frame";
 import { featuredProjects, getProject, projects } from "@/lib/mock-data";
@@ -13,8 +14,11 @@ import styles from "./home.module.css";
 const ProcessSection = dynamic(() =>
   import("@/components/process-section").then((m) => m.ProcessSection),
 );
-const FaqCtaSection = dynamic(() =>
-  import("@/components/faq-cta-section").then((m) => m.FaqCtaSection),
+const FaqSection = dynamic(() =>
+  import("@/components/faq-section").then((m) => m.FaqSection),
+);
+const CtaSection = dynamic(() =>
+  import("@/components/faq-section").then((m) => m.CtaSection),
 );
 
 const principles = [
@@ -45,7 +49,11 @@ const introPhotos = projects
   .slice(0, 5)
   .map((p) => ({ url: p.coverImageUrl, alt: p.coverAlt }));
 
-const platesOf = (slug: string) => (getProject(slug) ?? projects[0]).images;
+// One project per row: its photos and the name shown on the plate caption.
+const showcase = (slug: string) => {
+  const p = getProject(slug) ?? projects[0];
+  return { plates: p.images, project: p.title };
+};
 
 export function Home() {
   const disciplines: DisciplineRowData[] = [
@@ -56,7 +64,7 @@ export function Home() {
         "New homes shaped by solar orientation, cross-ventilation, massing, and site contours.",
       interior:
         "Calm rooms through zoning, custom joinery, acoustic comfort, and layered light.",
-      plates: platesOf("rumah-kanopi"),
+      ...showcase("rumah-kanopi"),
     },
     {
       title: "Commercial",
@@ -65,7 +73,7 @@ export function Home() {
         "Workplaces and mixed-use buildings with street presence, clear cores, and durable envelopes.",
       interior:
         "Offices, studios, and retail built around daily workflow, fixtures, and tactile finishes.",
-      plates: platesOf("kantor-lumen"),
+      ...showcase("kantor-lumen"),
     },
     {
       title: "Hospitality",
@@ -74,7 +82,7 @@ export function Home() {
         "Villas, resorts, and venues planned around arrival sequences and climate-resilient structure.",
       interior:
         "Cafés and boutique stays choreographed through seating rhythm, millwork, and atmosphere.",
-      plates: platesOf("vila-batu"),
+      ...showcase("vila-batu"),
     },
   ];
 
@@ -123,19 +131,15 @@ export function Home() {
         }
       />
 
-      <SectionEyebrow num="01" label="Disciplines" />
+      <SectionCarousel
+        slides={[
+          { id: "disciplines", num: "01", label: "Disciplines", theme: "light", node: <DisciplinesSection rows={disciplines} /> },
+          { id: "process", num: "02", label: "Process", theme: "dark", node: <ProcessSection /> },
+          { id: "questions", num: "03", label: "Questions", theme: "dark", node: <FaqSection /> },
+        ]}
+      />
 
-      <DisciplinesSection rows={disciplines} />
-
-      <SectionEyebrow />
-
-      <SectionEyebrow num="02" label="Process" variant="dark" />
-
-      <ProcessSection />
-
-      <SectionEyebrow num="03" label="Questions" variant="dark" />
-
-      <FaqCtaSection />
+      <CtaSection />
 
       <SectionEyebrow variant="dark" />
     </main>

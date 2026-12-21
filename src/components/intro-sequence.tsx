@@ -13,7 +13,8 @@ import { AboutStage, type Principle } from "@/components/about-stage";
 import { HeroSlider } from "@/components/hero-slider";
 import { CircleCursor } from "@/components/circle-cursor";
 import { Pavilion3D } from "@/components/pavilion-3d";
-import { useLenis } from "@/components/lenis-provider";
+import { createSnap, useLenis } from "@/components/lenis-provider";
+import { onSectionRequest } from "@/lib/section-nav";
 import type { Project } from "@/lib/mock-data";
 import styles from "./intro-sequence.module.css";
 
@@ -88,6 +89,34 @@ export function IntroSequence({
     addEventListener("resize", onResize);
     return () => removeEventListener("resize", onResize);
   }, []);
+
+  // Full-screen resting states snap: the opening line, the open hero, and the
+  // finished About (last pinned frame). The carousel adds its own stops.
+  useEffect(() => {
+    const el = track.current;
+    const snap = lenis && el && mode === "intro" ? createSnap(lenis) : null;
+    if (!snap || !el) return;
+    const travel = el.offsetHeight - innerHeight;
+    [el.offsetTop, heroRestY(el), el.offsetTop + travel].forEach((y) => snap.add(y));
+    return () => snap.destroy();
+  }, [lenis, mode, vp]);
+
+  // Sidebar "About": glide to the finished About (last pinned frame)
+  useEffect(
+    () =>
+      onSectionRequest((id) => {
+        if (id !== "about") return;
+        const el = track.current;
+        if (mode === "intro" && el) {
+          const y = el.offsetTop + el.offsetHeight - innerHeight;
+          if (lenis) lenis.scrollTo(y, { duration: 1.6 });
+          else scrollTo({ top: y, behavior: "smooth" });
+        } else {
+          document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+        }
+      }),
+    [lenis, mode],
+  );
 
   // Tell the header where the hero really starts so it stays transparent there.
   useEffect(() => {
@@ -189,7 +218,7 @@ export function IntroSequence({
     return (
       <>
         {hero}
-        {staticAbout}
+        <div id="about">{staticAbout}</div>
       </>
     );
 

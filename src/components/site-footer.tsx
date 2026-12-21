@@ -6,7 +6,7 @@ import styles from "./site-footer.module.css";
 import { Chevron } from "@/components/chevron";
 
 const studioLinks = [
-  { href: "/karya", label: "Work" },
+  { href: "/karya", label: "Portfolio" },
   { href: "/pricing", label: "Pricing" },
   { href: "/kontak", label: "Contact" },
 ];

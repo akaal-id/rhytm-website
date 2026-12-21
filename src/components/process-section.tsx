@@ -84,9 +84,7 @@ export function ProcessSection() {
       <div className={styles.header}>
         <Reveal>
           <h2 className={`display ${styles.headline}`}>
-            <em>From first conversation to finished space.</em> Five measured
-            stages take your project from brief and concept to detailed
-            drawings, a clear budget, and quality-checked construction.
+            <em>From first conversation</em> to finished space.
           </h2>
         </Reveal>
 

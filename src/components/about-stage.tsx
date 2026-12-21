@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, type MotionValue, type Variants } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { CircleCursor, ROTATE } from "@/components/circle-cursor";
 import { useLenis } from "@/components/lenis-provider";
 import { LogoMotion } from "@/components/logo-motion";
 import { PrincipleArt } from "@/components/principle-art";
@@ -37,6 +38,11 @@ const groupV: Variants = { enter: { transition: { staggerChildren: 0.07 } } };
 const wipeV: Variants = {
   initial: { clipPath: "inset(0 100% 0 0)" },
   enter: { clipPath: "inset(0 -1rem -0.5rem 0)", transition: { duration: 0.9, ease: EASE_OUT } },
+};
+
+const aboutLabel = (el: Element) => {
+  const kind = el.closest("[data-cursor]")?.getAttribute("data-cursor");
+  return kind === "rotate" ? ROTATE : kind ? kind[0].toUpperCase() + kind.slice(1) : null;
 };
 
 const SCROLL_KEYS = new Set([" ", "PageUp", "PageDown", "Home", "End", "ArrowUp", "ArrowDown"]);
@@ -81,9 +87,9 @@ export function AboutStage({
     setVer((v) => v + 1);
   }
 
+  // While open, the whole metrics column is one "close" target (see rightCol)
   function choose(i: number) {
-    if (i === active) return setActive(null);
-    show(i, active === null || i > active ? 1 : -1);
+    if (active === null) show(i, 1);
   }
 
   // Wheel, swipe or arrow keys step through the principles, looping 3 → 1.
@@ -163,6 +169,7 @@ export function AboutStage({
 
   return (
     <div className={`${styles.stage} ${open ? styles.open : ""}`}>
+      <CircleCursor active={contentIn} labelFor={aboutLabel} />
       <div className={styles.slider}>
       <motion.div
         aria-hidden
@@ -178,7 +185,7 @@ export function AboutStage({
           inert={!contentIn || open}
         >
           {/* Animated logo mark, parked in the panel's top corner */}
-          <div className={styles.model}>
+          <div className={styles.model} data-cursor="rotate">
             <LogoMotion />
           </div>
 
@@ -201,7 +208,11 @@ export function AboutStage({
         </div>
 
         {/* White sheet only as tall as the metrics; above it the hero shows through */}
-        <div className={styles.rightCol}>
+        <div
+          className={styles.rightCol}
+          data-cursor={open ? "close" : undefined}
+          onClick={open ? () => setActive(null) : undefined}
+        >
           <motion.div style={{ clipPath: whiteClip }} className={styles.white}>
         <ol
           className={`${styles.right} ${metricsIn ? styles.in : ""}`}
@@ -215,6 +226,7 @@ export function AboutStage({
                 onClick={() => choose(i)}
                 aria-pressed={active === i}
                 aria-controls="principle-detail"
+                data-cursor={open ? "close" : "detail"}
                 tabIndex={metricsIn ? 0 : -1}
                 className={styles.metric}
               >
@@ -239,12 +251,14 @@ export function AboutStage({
         aria-label={item?.title}
         ref={panelRef}
         className={styles.panel}
+        data-cursor="scroll"
         inert={!open}
       >
         <div className={styles.panelInner}>
           <button
             ref={returnRef}
             type="button"
+            data-cursor=""
             onClick={() => setActive(null)}
             className={`label ${styles.return}`}
           >

@@ -5,6 +5,20 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./circle-cursor.module.css";
 
+/** Return this from `labelFor` to show a rotate icon instead of text. */
+export const ROTATE = "@rotate";
+
+const RotateIcon = () => (
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    {/* Cube */}
+    <path d="M12 6.5l4 2.2v4.6l-4 2.2-4-2.2V8.7z" />
+    <path d="M8 8.7l4 2.2 4-2.2M12 10.9v4.6" />
+    {/* Orbit arrow around it */}
+    <path d="M18.5 9.6c2 .8 3.3 1.9 3.3 3.1 0 2.5-4.4 4.5-9.8 4.5S2.2 15.2 2.2 12.7c0-1.2 1.3-2.3 3.3-3.1" />
+    <path d="M14.6 15.4l-2.4 1.8 2.4 1.8" />
+  </svg>
+);
+
 /**
  * Circle cursor that trails the mouse. `labelFor` picks the text for whatever
  * is under the pointer; null hides the circle there.
@@ -56,7 +70,9 @@ export function CircleCursor({
       style={{ x: sx, y: sy }}
       className={`${styles.cursor} ${active && label ? styles.cursorOn : ""}`}
     >
-      <span className={`label ${styles.cursorLabel}`}>{shown}</span>
+      <span className={`label ${styles.cursorLabel}`}>
+        {shown === ROTATE ? <RotateIcon /> : shown}
+      </span>
     </motion.div>,
     document.body
   );

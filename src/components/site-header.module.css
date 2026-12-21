@@ -42,13 +42,14 @@
   color: #ffffff;
 }
 
+/* Menu toggle left, logo dead centre, CTA right */
 .inner {
   margin-inline: auto;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   height: 64px;
   max-width: 1360px;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
   padding-inline: 1rem;
   transition: border-color 0.5s ease;
@@ -64,9 +65,6 @@
   border-right: 1px solid rgb(15 15 18 / 0.08);
 }
 
-.brandCol {
-  justify-self: start;
-}
 
 .brandLink {
   display: inline-flex;
@@ -79,8 +77,9 @@
   line-height: 1;
 }
 
+/* Mobile: mark only, so the CTA fits beside it */
 .brandLink span {
-  display: inline-block;
+  display: none;
   transform: translateY(0.04em);
 }
 
@@ -91,68 +90,131 @@
   object-fit: contain;
 }
 
-.nav {
-  display: none;
-  justify-self: center;
-}
 
-.navList {
-  display: flex;
-  align-items: center;
-  gap: 2.25rem;
-}
 
-.navLink {
-  position: relative;
-  display: inline-flex;
-  height: 72px;
-  align-items: center;
-  font-size: 0.875rem;
-  font-weight: 500;
-  opacity: 0.8;
-  transition: opacity 0.2s ease;
-}
 
-.navLink:hover,
-.navLinkActive {
-  opacity: 1;
-}
 
-.navUnderline {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 1.25rem;
-  height: 1px;
-  transform-origin: left;
-  transform: scaleX(0);
-  transition: transform 0.3s ease-out;
-}
 
-.navLink:hover .navUnderline,
-.navLinkActive .navUnderline {
-  transform: scaleX(1);
-}
 
-.underlineLight {
-  background-color: #ffffff;
-}
 
-.underlineDark {
-  background-color: var(--color-ink);
+
+.leftCol {
+  justify-self: start;
 }
 
 .rightCol {
   justify-self: end;
 }
 
+/* Two lines that cross into an X when the sidebar is open */
+.toggle {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: -0.6rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.toggle span {
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  top: 50%;
+  height: 1.5px;
+  background-color: currentColor;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.toggle span:first-child {
+  transform: translateY(-4px);
+}
+
+.toggle span:last-child {
+  transform: translateY(4px);
+}
+
+.toggleOpen span:first-child {
+  transform: rotate(45deg);
+}
+
+.toggleOpen span:last-child {
+  transform: rotate(-45deg);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 2px;
+}
+
+/* Sidebar slides in from the left, under the header */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background-color: rgb(15 15 18 / 0.45);
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: min(26rem, 88vw);
+  overflow-y: auto;
+  padding: calc(64px + 2.5rem) var(--gutter) 2.5rem;
+  border-right: 1px solid rgb(255 255 255 / 0.1);
+  background-color: var(--color-ink);
+  color: #fff;
+}
+
+.groupLabel {
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  color: rgb(255 255 255 / 0.5);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: rgb(255 255 255 / 0.85);
+  transition: color 0.25s ease;
+}
+
+.item:hover,
+.item[aria-current="page"] {
+  color: var(--color-cobalt);
+}
+
+.itemNum {
+  color: rgb(255 255 255 / 0.4);
+}
+
 .ctaBtn {
-  display: none;
+  display: inline-flex;
   min-height: 2.5rem;
   align-items: center;
   gap: 0.5rem;
-  padding-inline: 1.25rem;
-  font-size: 0.875rem;
+  padding-inline: 0.9rem;
+  font-size: 0.8125rem;
   font-weight: 500;
+  white-space: nowrap;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
@@ -177,63 +239,13 @@
   background-color: var(--color-cobalt);
 }
 
-.mobileToggle {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  font-size: 0.875rem;
-  font-weight: 500;
-}
 
-.mobileDrawer {
-  position: fixed;
-  inset: 0;
-  top: 64px;
-  z-index: 40;
-  background-color: var(--color-ink);
-  padding: 2rem var(--gutter) 2rem;
-  color: #ffffff;
-}
 
-.mobileList {
-  display: flex;
-  flex-direction: column;
-}
 
-.mobileItem {
-  border-top: 1px solid rgb(255 255 255 / 0.15);
-}
 
-.mobileLink {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding-block: 1.25rem;
-  font-size: 1.875rem;
-}
 
-.mobileIndex {
-  font-size: 0.75rem;
-  color: rgb(255 255 255 / 0.5);
-}
 
-.mobileCtaItem {
-  border-top: 1px solid rgb(255 255 255 / 0.15);
-  padding-top: 1.5rem;
-}
 
-.mobileCtaBtn {
-  display: inline-flex;
-  min-height: 3rem;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-  background-color: #ffffff;
-  padding-inline: 1.5rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-ink);
-}
 
 .spacer {
   height: 64px;
@@ -241,30 +253,28 @@
 
 @media (min-width: 768px) {
   .inner {
-    display: grid;
     height: 72px;
-    grid-template-columns: 1fr auto 1fr;
     padding-inline: 2.5rem;
+  }
+
+  .sidebar {
+    padding: calc(72px + 3rem) 2.5rem 3rem calc(var(--gutter) + 2.5rem);
   }
 
   .brandLink {
     font-size: 1.25rem;
   }
 
-  .spacer {
-    height: 72px;
-  }
-
-  .nav {
-    display: block;
+  .brandLink span {
+    display: inline-block;
   }
 
   .ctaBtn {
-    display: inline-flex;
+    padding-inline: 1.25rem;
+    font-size: 0.875rem;
   }
 
-  .mobileToggle,
-  .mobileDrawer {
-    display: none;
+  .spacer {
+    height: 72px;
   }
 }

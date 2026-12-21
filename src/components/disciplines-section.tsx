@@ -7,7 +7,6 @@ import { useEffect, useState } from "react";
 import { Reveal } from "@/components/reveal";
 import { SectionFrame } from "@/components/section-frame";
 import styles from "./disciplines-section.module.css";
-import { Chevron } from "@/components/chevron";
 
 export type DisciplineRowData = {
   title: string;
@@ -15,6 +14,8 @@ export type DisciplineRowData = {
   architecture: string;
   interior: string;
   plates: { url: string; alt: string }[];
+  /** Project the plates come from, named in the caption. */
+  project: string;
 };
 
 const SLIDE_MS = 3500;
@@ -45,16 +46,16 @@ export function DisciplinesSection({ rows }: { rows: DisciplineRowData[] }) {
   if (rows.length === 0) return null;
 
   return (
-    <SectionFrame>
-      <div className={styles.header}>
-        <Reveal>
-          <h2 className={`display ${styles.title}`}>
-            Spaces <em>we design</em>
-          </h2>
-        </Reveal>
-      </div>
-
+    <SectionFrame innerClassName={styles.frame}>
       <div className={styles.layout}>
+        <div className={styles.header}>
+          <Reveal>
+            <h2 className={`display ${styles.title}`}>
+              Spaces <em>we design</em>
+            </h2>
+          </Reveal>
+        </div>
+
         <div
           className={styles.preview}
           onMouseEnter={() => setPaused(true)}
@@ -80,6 +81,14 @@ export function DisciplinesSection({ rows }: { rows: DisciplineRowData[] }) {
                   )),
             )}
           </Parallax>
+
+          {/* Caption ties the plate to the active row */}
+          <p key={active} className={styles.caption}>
+            <span className="label">{rows[active].title}</span>
+            <span className={`display ${styles.captionName}`}>
+              {rows[active].project}
+            </span>
+          </p>
 
           {count > 1 && (
             <div className={styles.dots}>
@@ -126,9 +135,6 @@ export function DisciplinesSection({ rows }: { rows: DisciplineRowData[] }) {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className={`display ${styles.rowName}`}>{row.title}</h3>
-                <span aria-hidden className={styles.rowArrow}>
-                  <Chevron />
-                </span>
               </div>
               <p className={styles.rowDesc}>
                 <span className={`label ${styles.rowDescLabel}`}>

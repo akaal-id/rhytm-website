@@ -1,0 +1,144 @@
+/* Theme follows the current slide; band colours ease across the swap */
+.carousel {
+  --band-bg: var(--color-ground);
+  --band-inner: #f7f8f6;
+  --band-line: rgb(15 15 18 / 0.08);
+  --band-text: var(--color-mute);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.dark {
+  --band-bg: var(--color-ink);
+  --band-inner: var(--color-ink);
+  --band-line: rgb(255 255 255 / 0.1);
+  --band-text: rgb(255 255 255 / 0.7);
+}
+
+/* Eyebrow band: same build as SectionEyebrow, plus chevrons and the bar.
+   Mobile: stuck to the top while the slide scrolls under it. */
+.band {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding-inline: var(--gutter);
+  background-color: var(--band-bg);
+  border-bottom: 1px solid var(--band-line);
+  transition: background-color 0.6s ease, border-color 0.6s ease;
+}
+
+.bandInner {
+  margin-inline: auto;
+  display: flex;
+  min-height: 4rem;
+  max-width: 1360px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 1px solid var(--band-line);
+  border-right: 1px solid var(--band-line);
+  background-color: var(--band-inner);
+  transition: background-color 0.6s ease, border-color 0.6s ease;
+}
+
+.title {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.num {
+  color: var(--color-cobalt);
+}
+
+.sep {
+  font-size: 0.75rem;
+  color: var(--band-text);
+  opacity: 0.6;
+}
+
+.text {
+  color: var(--band-text);
+  transition: color 0.6s ease;
+}
+
+.nav {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--band-text);
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.nav:hover {
+  color: var(--color-cobalt);
+}
+
+.nav:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 2px;
+}
+
+/* Loading bar: thicker stroke riding on the divider */
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--color-cobalt);
+  transform-origin: left center;
+}
+
+/* Slides share one grid cell so the incoming one can wipe over the old */
+.stage {
+  flex: 1;
+  display: grid;
+  grid-template: 1fr / 1fr;
+}
+
+.layer {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Each slide's frame fills the stage, rails running full height */
+.layer > section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.layer > section > div {
+  flex: 1;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .carousel {
+    min-height: 100svh;
+  }
+
+  .band {
+    position: relative;
+  }
+
+  .bandInner {
+    min-height: 5rem;
+    padding: 1rem 2.5rem;
+  }
+}

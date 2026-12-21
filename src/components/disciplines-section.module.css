@@ -1,9 +1,13 @@
-.header {
+/* Fills the carousel stage so the table and plate lock to full height */
+.frame {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  flex-direction: column;
+}
+
+.header {
+  grid-area: head;
   padding: 2.5rem 1rem;
+  border-bottom: 1px solid rgb(15 15 18 / 0.08);
 }
 
 .title {
@@ -11,13 +15,22 @@
   color: rgb(15 15 18 / 0.8);
 }
 
+/* Mobile: title, plate, table. Desktop: title over table left, plate right */
 .layout {
+  flex: 1;
   display: grid;
-  border-top: 1px solid rgb(15 15 18 / 0.08);
+  grid-template-areas: "head" "preview" "index";
+}
+
+.index {
+  grid-area: index;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Preview plate: crossfades to the hovered/focused row */
 .preview {
+  grid-area: preview;
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
@@ -43,6 +56,7 @@
 }
 
 .row {
+  position: relative;
   display: grid;
   gap: 0.875rem;
   padding: 1.75rem 1rem;
@@ -54,9 +68,21 @@
   border-top: 0;
 }
 
-.row:hover,
-.rowActive {
-  background-color: rgb(15 15 18 / 0.015);
+/* Active row: a pink rule grows along its left edge (no fill) */
+.row::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--color-cobalt);
+  transform: scaleY(0);
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.rowActive::before {
+  transform: scaleY(1);
 }
 
 .rowTitle {
@@ -76,20 +102,8 @@
   transition: color 0.2s ease;
 }
 
-.rowArrow {
-  color: var(--color-mute);
-  transition:
-    transform 0.3s ease,
-    color 0.2s ease;
-}
-
-.rowActive .rowName,
-.rowActive .rowArrow {
+.rowActive .rowName {
   color: var(--color-cobalt);
-}
-
-.rowActive .rowArrow {
-  transform: translateX(0.25rem);
 }
 
 .rowDesc {
@@ -127,8 +141,11 @@
     color: var(--color-mute);
   }
 
+  /* Rows share the leftover height evenly so the table meets the bottom edge */
   .row {
-    padding-block: 2.25rem;
+    flex: 1;
+    align-content: center;
+    padding-block: 2rem;
   }
 
   /* Column head already names the discipline */
@@ -139,13 +156,55 @@
 
 @media (min-width: 1024px) {
   .layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-areas:
+      "head preview"
+      "index preview";
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .header {
+    padding: 3rem 2.5rem 2.5rem;
+  }
+
+  .title {
+    font-size: 2.75rem;
   }
 
   .preview {
     aspect-ratio: auto;
-    min-height: 100%;
-    border-right: 1px solid rgb(15 15 18 / 0.08);
+    border-left: 1px solid rgb(15 15 18 / 0.08);
+  }
+}
+
+/* Caption over the plate's top-left, readable on any photo */
+.caption {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem 1.25rem 3rem;
+  color: #fff;
+  background: linear-gradient(rgb(15 15 18 / 0.45), transparent);
+  pointer-events: none;
+  animation: caption-in 0.6s var(--ease-out-expo) both;
+}
+
+.caption .label {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.captionName {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
   }
 }
 
@@ -208,6 +267,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .caption {
+    animation: none;
+  }
+
   .dotFillActive {
     animation: none;
     transform: scaleX(1);

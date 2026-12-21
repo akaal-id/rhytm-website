@@ -275,7 +275,8 @@
   --pad-r: var(--pad-x);
 }
 
-.open .panel {
+.open .panel,
+.open .rightCol {
   pointer-events: auto;
 }
 
@@ -451,5 +452,20 @@
   .right,
   .panelInner {
     transition: none;
+  }
+}
+
+/* The circle cursor takes over on these targets (mouse/trackpad only) */
+@media (hover: hover) and (pointer: fine) {
+  .model,
+  .model *,
+  .metric,
+  .open .rightCol,
+  .panel {
+    cursor: none !important;
+  }
+
+  .return {
+    cursor: pointer !important;
   }
 }
