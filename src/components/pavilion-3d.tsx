@@ -16,44 +16,53 @@ const ROOF_BACK = 6; // roof height at the back wall (z = -3)
 const SLOPE = 0.4; // mono-pitch roof drops toward the front
 const roofY = (z: number) => ROOF_BACK - SLOPE * (z + 3);
 
-type Part = { geo: THREE.BufferGeometry; strong: boolean; fill: boolean };
+export type PartRole = "plinth" | "mass" | "detail";
 
-function box(
+export type Part = {
+  geo: THREE.BufferGeometry;
+  strong: boolean;
+  fill: boolean;
+  role?: PartRole;
+};
+
+export function box(
   parts: Part[],
   [x0, y0, z0]: [number, number, number],
   [x1, y1, z1]: [number, number, number],
   strong = true,
-  fill = true
+  fill = true,
+  role?: PartRole
 ) {
   const geo = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0);
   geo.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
-  parts.push({ geo, strong, fill });
+  parts.push({ geo, strong, fill, role });
 }
 
 /** Thin member between two points in the YZ plane (tilted columns, roof slab). */
-function beam(
+export function beam(
   parts: Part[],
   x: number,
   [y0, z0]: [number, number],
   [y1, z1]: [number, number],
   [w, t]: [number, number],
-  strong = false
+  strong = false,
+  role: PartRole = "detail"
 ) {
   const len = Math.hypot(y1 - y0, z1 - z0);
   const geo = new THREE.BoxGeometry(w, len, t);
   geo.rotateX(Math.atan2(z1 - z0, y1 - y0));
   geo.translate(x, (y0 + y1) / 2, (z0 + z1) / 2);
-  parts.push({ geo, strong, fill: true });
+  parts.push({ geo, strong, fill: true, role });
 }
 
-function buildHouse() {
+export function buildHouse() {
   const parts: Part[] = [];
   const lines: number[] = []; // loose details: windows, railings
 
   // Plinth, veranda deck, side deck
-  box(parts, [-8, 0, -3.8], [7.2, 0.5, 4.6]);
-  box(parts, [-7.6, 0.5, 2], [3.2, 0.8, 4.5], false);
-  box(parts, [3.2, 0.5, -2], [6.8, 0.7, 2], false);
+  box(parts, [-8, 0, -3.8], [7.2, 0.5, 4.6], true, true, "plinth");
+  box(parts, [-7.6, 0.5, 2], [3.2, 0.8, 4.5], false, true, "plinth");
+  box(parts, [3.2, 0.5, -2], [6.8, 0.7, 2], false, true, "plinth");
 
   // Steps down from the veranda
   box(parts, [-4.6, 0, 4.6], [-3, 0.55, 5.1], false);
@@ -158,7 +167,7 @@ function buildHouse() {
 }
 
 /* Two-storey gabled villa with a terraced single-storey wing, portal pergola, pool and lawn. */
-function buildVilla() {
+export function buildVilla() {
   const parts: Part[] = [];
   const lines: number[] = [];
   const rect = (pts: [number, number, number][]) =>
@@ -173,8 +182,8 @@ function buildVilla() {
   };
 
   // Paved ground, lawn, pool
-  box(parts, [-11, -0.3, -6], [9.5, 0, 9.5]);
-  box(parts, [3.5, 0, 4], [8.5, 0.12, 8.5], false);
+  box(parts, [-11, -0.3, -6], [9.5, 0, 9.5], true, true, "plinth");
+  box(parts, [3.5, 0, 4], [8.5, 0.12, 8.5], false, true, "plinth");
   prism(
     [
       [-9, 3.2],

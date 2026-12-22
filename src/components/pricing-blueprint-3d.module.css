@@ -1,0 +1,129 @@
+.wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-ink);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hudTop {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1rem 0;
+}
+
+.hudIdentity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.hudControls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.hudBtn {
+  border-bottom: 1px solid transparent;
+  padding-block: 0.2rem;
+  font-size: 0.6875rem;
+  color: rgb(255 255 255 / 0.5);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.hudBtn:hover {
+  color: #ffffff;
+}
+
+.hudBtnActive {
+  border-bottom-color: var(--color-cobalt);
+  color: #ffffff;
+}
+
+.hudBottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 1rem 1rem;
+}
+
+.hudDim {
+  font-size: 0.6875rem;
+  color: rgb(255 255 255 / 0.55);
+}
+
+.phaseTabs {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.phaseBtn {
+  border-bottom: 1.5px solid transparent;
+  padding-block: 0.2rem;
+  font-size: 0.6875rem;
+  color: rgb(255 255 255 / 0.44);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.phaseBtn:hover {
+  color: #ffffff;
+}
+
+.phaseBtnActive,
+.phaseBtnActive:hover {
+  border-bottom-color: var(--color-cobalt);
+  color: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .hudTop {
+    padding: 1rem 2.5rem 0;
+  }
+
+  .hudBottom {
+    padding: 0 2.5rem 1rem;
+  }
+}

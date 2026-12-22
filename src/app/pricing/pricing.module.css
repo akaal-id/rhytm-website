@@ -1,45 +1,8 @@
-.headerBlock {
-  display: grid;
-  gap: 1.5rem;
-  padding: 2.75rem 1rem;
+.page {
+  background-color: var(--color-ink);
+  color: #ffffff;
 }
 
-.lead {
-  font-size: 1.375rem;
-  line-height: 1.25;
-  color: rgb(15 15 18 / 0.8);
-}
-
-.sub {
-  margin-top: 0.875rem;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--color-mute);
-}
-
-@media (min-width: 768px) {
-  .headerBlock {
-    padding: 5rem 2.5rem;
-  }
-
-  .lead {
-    font-size: 1.75rem;
-    line-height: 1.2;
-  }
-}
-
-@media (min-width: 1024px) {
-  .headerBlock {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: end;
-    gap: 3rem;
-  }
-
-  .headerMain {
-    grid-column: span 6 / span 6;
-  }
-
-  .headerSide {
-    grid-column: span 6 / span 6;
-  }
+.frame {
+  border-bottom-color: rgb(255 255 255 / 0.1);
 }

@@ -7,34 +7,47 @@ import { Chevron } from "@/components/chevron";
 export function CtaBand({
   href = "/kontak",
   heading = "Tell us about the space you have in mind.",
+  subtext = "Share your site location, approximate floor area, or spatial goals and we will follow up with next steps.",
+  showModel = true,
+  variant = "cobalt",
 }: {
   href?: string;
   heading?: string;
+  subtext?: string | null;
+  showModel?: boolean;
+  variant?: "cobalt" | "dark";
 }) {
+  const isDark = variant === "dark";
   return (
-    <section className={`on-cobalt ${styles.section}`}>
-      <div className={styles.inner}>
-        <div className={styles.grid}>
-          <div className={styles.copyCol}>
+    <section
+      className={`${isDark ? "on-photo" : "on-cobalt"} ${styles.section} ${
+        isDark ? styles.sectionDark : ""
+      }`}
+    >
+      <div className={`${styles.inner} ${isDark ? styles.innerDark : ""}`}>
+        <div className={showModel ? styles.grid : styles.gridSingle}>
+          <div className={showModel ? styles.copyCol : styles.copyColFull}>
             <Reveal>
               <h2 className={`display ${styles.heading}`}>{heading}</h2>
-              <p className={styles.subtext}>
-                Share your site location, approximate floor area, or spatial
-                goals and we will follow up with next steps.
-              </p>
+              {subtext && <p className={styles.subtext}>{subtext}</p>}
             </Reveal>
 
             <Reveal delay={0.08} className={styles.ctaWrap}>
-              <Link href={href} className={styles.ctaBtn}>
+              <Link
+                href={href}
+                className={`${styles.ctaBtn} ${isDark ? styles.ctaBtnDark : ""}`}
+              >
                 <span>Request a Proposal</span>
                 <Chevron />
               </Link>
             </Reveal>
           </div>
 
-          <Reveal delay={0.12} y={16} className={styles.pavilion}>
-            <Pavilion3D className={styles.pavilion} />
-          </Reveal>
+          {showModel && (
+            <Reveal delay={0.12} y={16} className={styles.pavilion}>
+              <Pavilion3D className={styles.pavilion} />
+            </Reveal>
+          )}
         </div>
       </div>
     </section>

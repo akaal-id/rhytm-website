@@ -5,6 +5,11 @@
   color: #ffffff;
 }
 
+.sectionDark {
+  border-bottom-color: rgb(255 255 255 / 0.1);
+  background-color: var(--color-ink);
+}
+
 .inner {
   margin-inline: auto;
   max-width: 1360px;
@@ -12,7 +17,16 @@
   border-right: 1px solid rgb(255 255 255 / 0.3);
 }
 
+.innerDark {
+  border-left-color: rgb(255 255 255 / 0.1);
+  border-right-color: rgb(255 255 255 / 0.1);
+}
+
 .grid {
+  display: grid;
+}
+
+.gridSingle {
   display: grid;
 }
 
@@ -20,6 +34,14 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  padding: 3rem 1rem;
+}
+
+.copyColFull {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
   padding: 3rem 1rem;
 }
 
@@ -62,13 +84,36 @@
   color: #ffffff;
 }
 
+.ctaBtnDark {
+  border-color: var(--color-cobalt);
+  background-color: var(--color-cobalt);
+  color: #ffffff;
+}
+
+.ctaBtnDark:hover {
+  border-color: #ffffff;
+  background-color: #ffffff;
+  color: var(--color-ink);
+}
+
 .pavilion {
   min-height: 220px;
 }
 
 @media (min-width: 768px) {
-  .copyCol {
+  .copyCol,
+  .copyColFull {
     padding: 6.5rem 2.5rem;
+  }
+
+  .copyColFull {
+    flex-direction: row;
+    align-items: center;
+    padding: 4rem 2.5rem;
+  }
+
+  .copyColFull .ctaWrap {
+    margin-top: 0;
   }
 
   .heading {

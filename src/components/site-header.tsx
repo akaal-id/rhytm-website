@@ -24,6 +24,7 @@ const whatsappHref = `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`;
 export function SiteHeader() {
   const pathname = usePathname();
   const home = pathname === "/";
+  const isDarkPage = pathname === "/pricing" || pathname.startsWith("/pricing/");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -97,7 +98,7 @@ export function SiteHeader() {
   const isHidden = hidden && !open;
   const current = (href: string) =>
     pathname === href || pathname.startsWith(href + "/");
-  const light = open || isTransparent;
+  const light = open || isTransparent || isDarkPage;
 
   return (
     <>
@@ -111,7 +112,9 @@ export function SiteHeader() {
             ? `on-photo ${styles.menuOpenHeader}`
             : isTransparent
               ? `on-photo ${styles.transparent}`
-              : styles.solid
+              : isDarkPage
+                ? `on-photo ${styles.darkSolid}`
+                : styles.solid
         }`}
       >
         <motion.div
@@ -119,7 +122,7 @@ export function SiteHeader() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.95, ease: [0.16, 1, 0.3, 1] }}
           className={`${styles.inner} ${
-            open || isTransparent
+            open || isTransparent || isDarkPage
               ? styles.innerLightBorder
               : styles.innerDarkBorder
           }`}
@@ -244,7 +247,12 @@ export function SiteHeader() {
         )}
       </AnimatePresence>
 
-      {!home && <div aria-hidden className={styles.spacer} />}
+      {!home && (
+        <div
+          aria-hidden
+          className={`${styles.spacer} ${isDarkPage ? styles.spacerDark : ""}`}
+        />
+      )}
     </>
   );
 }
